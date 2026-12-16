@@ -18,7 +18,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Better Days Home Health | Skilled & Non-Skilled Home Care | Hampton Roads, VA",
   description:
-    "Better Days Home Health provides VDH-licensed skilled nursing and personal care throughout Hampton Roads, Virginia. Medicaid and Sentara accepted. Call (757) 715-7829.",
+    "Better Days Home Health provides VDH-licensed skilled nursing and personal care throughout Hampton Roads, Virginia. Medicaid, Sentara, and private pay accepted. Call (757) 715-7829.",
   openGraph: {
     type: "website",
     siteName: "Better Days Home Health",

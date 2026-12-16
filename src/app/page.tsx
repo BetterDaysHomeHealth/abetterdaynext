@@ -4,7 +4,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import {
   Activity, BadgeCheck, Brain, Check, ClipboardList, CreditCard, HandHeart, HeartPulse,
-  Hospital, House, Landmark, MapPin, Phone, ShieldCheck, ShieldPlus, Users, Wallet,
+  Hospital, House, Landmark, MapPin, Phone, ShieldCheck, ShieldPlus, Smile, Users, Utensils, Wallet,
 } from "lucide-react";
 
 export default function HomePage() {
@@ -52,7 +52,7 @@ export default function HomePage() {
               </div>
               <div className="hero-trust-item">
                 <span className="hero-trust-check"><Check size={12} strokeWidth={3} /></span>
-                Medicaid &amp; Sentara Accepted
+                Medicaid, Sentara &amp; Private Pay
               </div>
               <div className="hero-trust-item">
                 <span className="hero-trust-check"><Check size={12} strokeWidth={3} /></span>
@@ -61,19 +61,42 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="hero-visual" aria-hidden="true">
+          <div className="hero-panel">
             <div className="hero-sun" />
-            <div className="hero-photo hero-photo-main">
-              <Image src="/better-days-living-room.avif" alt="" width={375} height={482} priority />
-            </div>
-            <div className="hero-photo hero-photo-small">
-              <Image src="/better-days-kitchen.avif" alt="" width={375} height={482} />
-            </div>
-            <div className="hero-float-card">
-              <span className="hero-float-icon"><ShieldCheck size={22} strokeWidth={2} /></span>
-              <div>
-                <strong>VDH Licensed Agency</strong>
-                <span>Medicaid &amp; Sentara accepted</span>
+            <div className="hero-panel-card">
+              <div className="hero-card">
+                <div className="hero-card-icon"><HandHeart size={22} strokeWidth={1.9} /></div>
+                <div>
+                  <h4>Personal Care Aides</h4>
+                  <p>PCA, CNA, and HHA services for bathing, grooming, and daily living</p>
+                </div>
+              </div>
+              <div className="hero-card">
+                <div className="hero-card-icon"><Utensils size={22} strokeWidth={1.9} /></div>
+                <div>
+                  <h4>Meal Preparation</h4>
+                  <p>Nutritious meals planned and prepared in your home</p>
+                </div>
+              </div>
+              <div className="hero-card">
+                <div className="hero-card-icon"><Smile size={22} strokeWidth={1.9} /></div>
+                <div>
+                  <h4>Companionship</h4>
+                  <p>Meaningful connection and engagement to reduce isolation</p>
+                </div>
+              </div>
+              <div className="hero-card">
+                <div className="hero-card-icon"><MapPin size={22} strokeWidth={1.9} /></div>
+                <div>
+                  <h4>Hampton Roads &amp; Beyond</h4>
+                  <p>Proudly serving Hampton Roads and surrounding areas</p>
+                </div>
+              </div>
+              <div className="hero-pay">
+                <span className="hero-pay-label">Payment accepted</span>
+                <div className="hero-pay-chips">
+                  <span>Medicaid</span><span>Sentara</span><span>Commercial</span><span className="hero-pay-strong">Private Pay</span>
+                </div>
               </div>
             </div>
           </div>
@@ -91,6 +114,7 @@ export default function HomePage() {
           <span>Companionship &amp; Respite<span className="marquee-dot" /></span>
           <span>Medicaid Accepted<span className="marquee-dot" /></span>
           <span>Sentara Accepted<span className="marquee-dot" /></span>
+          <span>Private Pay Welcome<span className="marquee-dot" /></span>
           <span>Hampton Roads, Virginia<span className="marquee-dot" /></span>
           <span>VDH Licensed Agency<span className="marquee-dot" /></span>
           <span>Personal Care Aides<span className="marquee-dot" /></span>
@@ -100,6 +124,7 @@ export default function HomePage() {
           <span>Companionship &amp; Respite<span className="marquee-dot" /></span>
           <span>Medicaid Accepted<span className="marquee-dot" /></span>
           <span>Sentara Accepted<span className="marquee-dot" /></span>
+          <span>Private Pay Welcome<span className="marquee-dot" /></span>
           <span>Hampton Roads, Virginia<span className="marquee-dot" /></span>
         </div>
       </div>
@@ -132,7 +157,7 @@ export default function HomePage() {
                 <div className="check-item"><span className="check-icon">&#10003;</span>Sentara Network</div>
                 <div className="check-item"><span className="check-icon">&#10003;</span>Certified Aides</div>
                 <div className="check-item"><span className="check-icon">&#10003;</span>Background Checked</div>
-                <div className="check-item"><span className="check-icon">&#10003;</span>Personal Care</div>
+                <div className="check-item"><span className="check-icon">&#10003;</span>Private Pay Accepted</div>
               </div>
               <Link href="/about" className="btn btn-outline-dark">Our Full Story &rarr;</Link>
             </div>
@@ -156,10 +181,7 @@ export default function HomePage() {
       {/* ── SERVICES OVERVIEW ── */}
       <section className="section services-overview">
         <div className="container svc-split">
-          <div className="svc-split-photo reveal">
-            <Image src="/aide-smiling-at-client.avif" alt="A Better Days caregiver smiling with a client" width={375} height={296} />
-          </div>
-          <div className="svc-split-body reveal reveal-delay-2">
+          <div className="svc-split-body reveal">
             <span className="eyebrow">What We Offer</span>
             <h2
               className="display"
@@ -170,17 +192,19 @@ export default function HomePage() {
             <p style={{ color: "var(--muted)", marginBottom: "26px" }}>
               Compassionate daily living support from certified aides who treat every patient like family &mdash; so you or your loved one can remain safely at home.
             </p>
-            <ul className="svc-list">
-              <li>Personal Care Aides (PCA)</li>
-              <li>Certified Nursing Assistants (CNA)</li>
-              <li>Home Health Aides (HHA)</li>
-              <li>Meal Preparation</li>
-              <li>Companionship</li>
-              <li>Appointment Accompaniment</li>
-              <li>Light Housekeeping</li>
-              <li>Medication Reminders</li>
-            </ul>
             <Link href="/services" className="btn btn-primary">View All Services &rarr;</Link>
+          </div>
+          <div className="svc-list-card reveal reveal-delay-2">
+              <ul className="svc-list">
+                <li>Personal Care Aides (PCA)</li>
+                <li>Certified Nursing Assistants (CNA)</li>
+                <li>Home Health Aides (HHA)</li>
+                <li>Meal Preparation</li>
+                <li>Companionship</li>
+                <li>Appointment Accompaniment</li>
+                <li>Light Housekeeping</li>
+                <li>Medication Reminders</li>
+              </ul>
           </div>
         </div>
       </section>
@@ -212,8 +236,8 @@ export default function HomePage() {
             </div>
             <div className="why-card reveal reveal-delay-3">
               <div className="why-icon"><Wallet size={24} strokeWidth={1.8} /></div>
-              <h4>Insurance &amp; Medicaid Ready</h4>
-              <p>We accept Medicaid, Sentara, and most commercial insurance plans, making quality home care accessible and affordable for families across Hampton Roads.</p>
+              <h4>Medicaid, Insurance &amp; Private Pay</h4>
+              <p>We accept Medicaid, Sentara, most commercial insurance plans, and private pay, making quality home care accessible and affordable for families across Hampton Roads.</p>
             </div>
             <div className="why-card reveal reveal-delay-1">
               <div className="why-icon"><ClipboardList size={24} strokeWidth={1.8} /></div>
@@ -372,6 +396,13 @@ export default function HomePage() {
             </details>
 
             <details className="faq-item reveal reveal-delay-3">
+              <summary className="faq-question">Do you accept private pay?</summary>
+              <div className="faq-answer">
+                <p>Yes. For families who prefer to self-pay, or whose insurance does not cover a specific service, we offer flexible private pay arrangements. Our team will work with you to find an affordable schedule that meets your care needs. See our <Link href="/insurance" style={{ color: "var(--teal)", fontWeight: 700 }}>insurance &amp; payment page</Link> for details.</p>
+              </div>
+            </details>
+
+            <details className="faq-item reveal reveal-delay-3">
               <summary className="faq-question">How do I get started?</summary>
               <div className="faq-answer">
                 <p>
@@ -404,7 +435,7 @@ export default function HomePage() {
               Insurance &amp; Payment Options
             </h2>
             <p style={{ color: "var(--muted)", maxWidth: "480px", margin: "0 auto" }}>
-              We work with major insurance providers to make home care accessible to every family.
+              We work with major insurance providers and offer private pay to make home care accessible to every family.
             </p>
           </div>
 
@@ -427,7 +458,7 @@ export default function HomePage() {
             <div className="ins-strip-card reveal reveal-delay-4">
               <div className="ins-strip-icon"><Wallet size={26} strokeWidth={1.8} /></div>
               <h4>Private Pay</h4>
-              <p>Flexible self-pay options</p>
+              <p>Flexible private pay arrangements</p>
             </div>
           </div>
 
