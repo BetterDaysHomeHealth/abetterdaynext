@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { Icon, type IconName } from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "About Us | Better Days Home Health | Hampton Roads, VA",
@@ -17,7 +18,7 @@ export default function AboutPage() {
       {/* PAGE HERO */}
       <section className="page-hero">
         <div className="container page-hero-content">
-          <span className="page-hero-badge">🏥 &nbsp; VDH Licensed Home Care Agency</span>
+          <span className="page-hero-badge"><Icon name="hospital" /> &nbsp; VDH Licensed Home Care Agency</span>
           <h1>About Better Days Home Health</h1>
           <p>A Hampton Roads family committed to bringing compassionate, certified personal care into your home.</p>
         </div>
@@ -63,17 +64,17 @@ export default function AboutPage() {
 
           <div className="values-grid">
             <div className="value-card reveal reveal-delay-1">
-              <div className="value-icon" style={{ background: "var(--teal-light)" }}>🫀</div>
+              <div className="value-icon" style={{ background: "var(--teal-light)" }}><Icon name="heart-pulse" /></div>
               <h3>Compassion First</h3>
               <p>We approach every patient with empathy, patience, and genuine concern. Home care is personal, and we never lose sight of the human being at the center of every plan.</p>
             </div>
             <div className="value-card reveal reveal-delay-2">
-              <div className="value-icon" style={{ background: "var(--gold-light)" }}>🎉</div>
+              <div className="value-icon" style={{ background: "var(--gold-light)" }}><Icon name="award" /></div>
               <h3>Professional Excellence</h3>
               <p>Our certified aides and care coordinators are held to the highest professional standards. We pursue continuous training and best practices to deliver care that truly makes a difference.</p>
             </div>
             <div className="value-card reveal reveal-delay-3">
-              <div className="value-icon" style={{ background: "var(--rose-light)" }}>👪</div>
+              <div className="value-icon" style={{ background: "var(--rose-light)" }}><Icon name="users" /></div>
               <h3>Family Partnership</h3>
               <p>We treat families as partners in care, not bystanders. Open communication, education, and collaboration with loved ones are central to how we operate.</p>
             </div>
@@ -175,7 +176,7 @@ export default function AboutPage() {
       <section className="section-sm" style={{ background: "var(--cream-dark)" }}>
         <div className="container reveal">
           <div className="vdh-callout">
-            <div className="vdh-badge-icon">🎉</div>
+            <div className="vdh-badge-icon"><Icon name="badge-check" /></div>
             <div>
               <h3>Virginia Department of Health Licensed</h3>
               <p>Better Days Home Health holds an active license issued by the Virginia Department of Health (VDH), meeting all state requirements for home care agencies in the Commonwealth of Virginia. This licensure ensures that our care standards, staff qualifications, and operational practices are subject to rigorous state oversight &mdash; giving your family peace of mind that you are working with a fully vetted, accountable provider.</p>
@@ -206,12 +207,12 @@ export default function AboutPage() {
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
               {[
-                { icon: "⚡", title: "Fast Intake", desc: "We accept referrals by phone and confirm eligibility same-day in most cases." },
-                { icon: "📋", title: "Clear Communication", desc: "We keep you informed so your patients don&apos;t fall through the cracks." },
-                { icon: "🛡", title: "Fully Licensed &amp; Insured", desc: "VDH licensed. All staff credentialed, background-checked, and covered." },
+                { icon: "zap", title: "Fast Intake", desc: "We accept referrals by phone and confirm eligibility same-day in most cases." },
+                { icon: "clipboard", title: "Clear Communication", desc: "We keep you informed so your patients don&apos;t fall through the cracks." },
+                { icon: "shield-check", title: "Fully Licensed &amp; Insured", desc: "VDH licensed. All staff credentialed, background-checked, and covered." },
               ].map((item) => (
                 <div key={item.title} style={{ background: "var(--white)", border: "1.5px solid var(--border)", borderRadius: "14px", padding: "22px 24px", display: "flex", gap: "16px", alignItems: "flex-start" }}>
-                  <div style={{ width: "44px", height: "44px", background: "var(--teal-light)", borderRadius: "10px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.2rem", flexShrink: 0 }}>{item.icon}</div>
+                  <div style={{ width: "44px", height: "44px", background: "var(--teal-light)", borderRadius: "10px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.2rem", flexShrink: 0, color: "var(--teal)" }}><Icon name={item.icon as IconName} /></div>
                   <div>
                     <h4 style={{ fontSize: ".95rem", fontWeight: 800, color: "var(--navy)", marginBottom: "5px" }} dangerouslySetInnerHTML={{ __html: item.title }} />
                     <p style={{ fontSize: ".84rem", color: "var(--muted)" }} dangerouslySetInnerHTML={{ __html: item.desc }} />
@@ -233,7 +234,7 @@ export default function AboutPage() {
             </div>
             <div className="cta-band-actions">
               <Link href="tel:7577157829" className="cta-phone-link">
-                <span className="phone-icon-wrap">📞</span>
+                <span className="phone-icon-wrap"><Icon name="phone" /></span>
                 (757) 715-7829
               </Link>
               <Link href="/contact" className="btn btn-gold">Contact Us Today</Link>
@@ -244,7 +245,7 @@ export default function AboutPage() {
 
       <Footer />
       <a href="tel:7577157829" className="mobile-call-bar" aria-label="Call Better Days Home Health">
-        <span className="mobile-call-icon">📞</span>
+        <span className="mobile-call-icon"><Icon name="phone" /></span>
         Call Us &mdash; (757) 715-7829
       </a>
     </>

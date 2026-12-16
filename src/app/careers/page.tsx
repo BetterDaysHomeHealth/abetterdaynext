@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { CareerFormWrap } from "@/components/CareerFormWrap";
+import { Icon, type IconName } from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "Careers | Better Days Home Health | Hampton Roads, VA",
@@ -19,7 +20,7 @@ export default function CareersPage() {
       {/* PAGE HERO */}
       <section className="page-hero">
         <div className="container page-hero-content">
-          <span className="page-hero-badge">✨ &nbsp; We Are Hiring &mdash; Hampton Roads, VA</span>
+          <span className="page-hero-badge"><Icon name="sparkles" /> &nbsp; We Are Hiring &mdash; Hampton Roads, VA</span>
           <h1>Join Our Team</h1>
           <p>Make a real difference in patients&apos; lives. We are looking for compassionate, skilled professionals to join the Better Days family.</p>
           <Link href="#apply" className="btn btn-gold" style={{ marginTop: "8px" }}>Apply Now</Link>
@@ -39,27 +40,27 @@ export default function CareersPage() {
 
           <div className="perks-grid">
             <div className="perk-card reveal reveal-delay-1">
-              <div className="perk-icon">🏠</div>
+              <div className="perk-icon"><Icon name="house" /></div>
               <h4>Work in the Community You Live In</h4>
               <p>Home health lets you serve patients right in your own community. Build lasting relationships with patients and families across Hampton Roads without hospital shift restrictions.</p>
             </div>
             <div className="perk-card reveal reveal-delay-2">
-              <div className="perk-icon">🕐</div>
+              <div className="perk-icon"><Icon name="clock" /></div>
               <h4>Flexible Scheduling — FT, PT &amp; PRN</h4>
               <p>We offer full-time, part-time, and per diem (PRN) positions. We work with you to build a schedule that fits your life &mdash; whether you need consistent hours or supplemental income.</p>
             </div>
             <div className="perk-card reveal reveal-delay-1">
-              <div className="perk-icon">🎉</div>
+              <div className="perk-icon"><Icon name="graduation-cap" /></div>
               <h4>CEU &amp; License Support</h4>
               <p>We support continuing education and can assist with CEU resources to help licensed clinicians maintain their credentials and grow professionally.</p>
             </div>
             <div className="perk-card reveal reveal-delay-2">
-              <div className="perk-icon">🫀</div>
+              <div className="perk-icon"><Icon name="hand-heart" /></div>
               <h4>Meaningful, Patient-Centered Work</h4>
               <p>In home health, you are often the most consistent clinical presence in a patient&apos;s recovery. The relationships you build and the impact you have are profoundly meaningful.</p>
             </div>
             <div className="perk-card reveal reveal-delay-3">
-              <div className="perk-icon">📈</div>
+              <div className="perk-icon"><Icon name="trending-up" /></div>
               <h4>Room to Grow</h4>
               <p>As Better Days grows, so does the team. Whether you&apos;re a caregiver building experience or a liaison growing a referral network, there is real opportunity here.</p>
             </div>
@@ -72,17 +73,17 @@ export default function CareersPage() {
         <div className="container reveal">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "24px", textAlign: "center" }}>
             <div>
-              <div style={{ fontSize: "1.8rem", marginBottom: "8px" }}>💰</div>
+              <div style={{ fontSize: "1.8rem", marginBottom: "8px" }}><Icon name="wallet" className="icon-gold" /></div>
               <h4 style={{ color: "var(--white)", fontSize: ".95rem", marginBottom: "5px" }}>Competitive Pay</h4>
               <p style={{ color: "rgba(255,255,255,.55)", fontSize: ".82rem" }}>Rates competitive with Hampton Roads market. Discussed during your intake call.</p>
             </div>
             <div>
-              <div style={{ fontSize: "1.8rem", marginBottom: "8px" }}>🕐</div>
+              <div style={{ fontSize: "1.8rem", marginBottom: "8px" }}><Icon name="clock" className="icon-gold" /></div>
               <h4 style={{ color: "var(--white)", fontSize: ".95rem", marginBottom: "5px" }}>FT &bull; PT &bull; PRN</h4>
               <p style={{ color: "rgba(255,255,255,.55)", fontSize: ".82rem" }}>All schedule types available. We work around your life.</p>
             </div>
             <div>
-              <div style={{ fontSize: "1.8rem", marginBottom: "8px" }}>🎉</div>
+              <div style={{ fontSize: "1.8rem", marginBottom: "8px" }}><Icon name="graduation-cap" className="icon-gold" /></div>
               <h4 style={{ color: "var(--white)", fontSize: ".95rem", marginBottom: "5px" }}>CEU Support</h4>
               <p style={{ color: "rgba(255,255,255,.55)", fontSize: ".82rem" }}>Resources and support for continuing education and license renewal.</p>
             </div>
@@ -103,14 +104,14 @@ export default function CareersPage() {
 
           <div className="open-roles-grid">
             {[
-              { icon: "🧑", title: "Personal Care Aide (PCA)", desc: "Provide compassionate personal care and daily living assistance to patients in their homes throughout Hampton Roads. Duties include bathing, grooming, dressing, meal preparation, companionship, medication reminders, and light housekeeping. PCA training required.", delay: 1 },
-              { icon: "👨‍⚕️", title: "Certified Nursing Assistant (CNA)", desc: "Provide personal care, basic health observations, and daily living support for patients in their homes. CNAs assist with bathing, grooming, vital signs monitoring, and patient comfort. Active Virginia CNA certification required.", delay: 2 },
-              { icon: "🏠", title: "Home Health Aide (HHA)", desc: "Assist patients with personal care, light housekeeping, and daily living activities as part of a coordinated home care plan. HHA certification or equivalent training required.", delay: 3 },
+              { icon: "hand-heart", title: "Personal Care Aide (PCA)", desc: "Provide compassionate personal care and daily living assistance to patients in their homes throughout Hampton Roads. Duties include bathing, grooming, dressing, meal preparation, companionship, medication reminders, and light housekeeping. PCA training required.", delay: 1 },
+              { icon: "stethoscope", title: "Certified Nursing Assistant (CNA)", desc: "Provide personal care, basic health observations, and daily living support for patients in their homes. CNAs assist with bathing, grooming, vital signs monitoring, and patient comfort. Active Virginia CNA certification required.", delay: 2 },
+              { icon: "house", title: "Home Health Aide (HHA)", desc: "Assist patients with personal care, light housekeeping, and daily living activities as part of a coordinated home care plan. HHA certification or equivalent training required.", delay: 3 },
             ].map((role) => (
               <div key={role.title} className={`open-role-card reveal reveal-delay-${role.delay}`}>
                 <div className="open-role-header">
                   <div className="open-role-title">
-                    <div className="open-role-icon">{role.icon}</div>
+                    <div className="open-role-icon"><Icon name={role.icon as IconName} /></div>
                     <h3>{role.title}</h3>
                   </div>
                   <span className="open-role-badge">Hiring Now</span>
@@ -124,7 +125,7 @@ export default function CareersPage() {
           <div className="open-role-card reveal" style={{ marginTop: "24px", borderColor: "var(--gold)", borderWidth: "2px" }}>
             <div className="open-role-header">
               <div className="open-role-title">
-                <div className="open-role-icon">🤝</div>
+                <div className="open-role-icon"><Icon name="handshake" /></div>
                 <h3>Community Liaison &mdash; Healthcare Sales / Discharge Planning</h3>
               </div>
               <span className="open-role-badge">Hiring Now</span>
@@ -201,7 +202,7 @@ export default function CareersPage() {
             </div>
             <div className="cta-band-actions">
               <Link href="tel:7577157829" className="cta-phone-link">
-                <span className="phone-icon-wrap">📞</span>
+                <span className="phone-icon-wrap"><Icon name="phone" /></span>
                 (757) 715-7829
               </Link>
               <Link href="#apply" className="btn btn-gold">Apply Today</Link>
@@ -212,7 +213,7 @@ export default function CareersPage() {
 
       <Footer />
       <a href="tel:7577157829" className="mobile-call-bar" aria-label="Call Better Days Home Health">
-        <span className="mobile-call-icon">📞</span>
+        <span className="mobile-call-icon"><Icon name="phone" /></span>
         Call Us &mdash; (757) 715-7829
       </a>
     </>

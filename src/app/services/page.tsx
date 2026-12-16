@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { ServicesTabToggle } from "@/components/ServicesTabToggle";
+import { Icon } from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "Personal Care Services | Better Days Home Health | Hampton Roads, VA",
@@ -18,7 +19,7 @@ export default function ServicesPage() {
       {/* PAGE HERO */}
       <section className="page-hero no-arch">
         <div className="container page-hero-content">
-          <span className="page-hero-badge">🧑 &nbsp; Personal Care Services</span>
+          <span className="page-hero-badge"><Icon name="hand-heart" /> &nbsp; Personal Care Services</span>
           <h1>Home Care Services</h1>
           <p>Compassionate, certified personal care that helps you or your loved one live safely and comfortably at home &mdash; on your schedule, on your terms.</p>
         </div>
@@ -44,7 +45,7 @@ export default function ServicesPage() {
 
           <div className="diff-grid">
             <div className="diff-card reveal reveal-delay-1">
-              <div style={{ fontSize: "2.5rem", marginBottom: "16px" }}>🧑</div>
+              <div style={{ fontSize: "2.5rem", marginBottom: "16px" }}><Icon name="users" className="icon-accent" /></div>
               <h3>Who It&apos;s For</h3>
               <p>Personal care is for anyone who needs help with daily activities rather than medical treatment. You may benefit from personal care if you:</p>
               <ul className="diff-list">
@@ -58,7 +59,7 @@ export default function ServicesPage() {
             </div>
 
             <div className="diff-card reveal reveal-delay-2">
-              <div style={{ fontSize: "2.5rem", marginBottom: "16px" }}>✅</div>
+              <div style={{ fontSize: "2.5rem", marginBottom: "16px" }}><Icon name="circle-check" className="icon-accent" /></div>
               <h3>How It Works</h3>
               <p>Getting started with personal care at Better Days is straightforward. Here&apos;s what to expect:</p>
               <ul className="diff-list">
@@ -90,7 +91,7 @@ export default function ServicesPage() {
             </div>
             <div className="cta-band-actions">
               <Link href="tel:7577157829" className="cta-phone-link">
-                <span className="phone-icon-wrap">📞</span>
+                <span className="phone-icon-wrap"><Icon name="phone" /></span>
                 (757) 715-7829
               </Link>
               <Link href="/contact" className="btn btn-gold">Request Care</Link>
@@ -101,7 +102,7 @@ export default function ServicesPage() {
 
       <Footer />
       <a href="tel:7577157829" className="mobile-call-bar" aria-label="Call Better Days Home Health">
-        <span className="mobile-call-icon">📞</span>
+        <span className="mobile-call-icon"><Icon name="phone" /></span>
         Call Us &mdash; (757) 715-7829
       </a>
     </>

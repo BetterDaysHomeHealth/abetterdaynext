@@ -2247,3 +2247,15 @@ footer { background: #17233A; }
   .hero-sun { display: none; }
   .svc-list-card { padding: 28px 24px 8px; }
 }
+
+/* Line icons on inner pages (replaced emoji) */
+.bd-icon { display: inline-block; vertical-align: -0.125em; flex-shrink: 0; }
+.value-icon, .vdh-badge-icon, .perk-icon, .cib-icon, .ins-page-icon, .cond-icon,
+.svc-icon, .open-role-icon, .care-intro-icon { color: var(--teal); }
+.value-icon, .ins-page-icon, .cib-icon, .vdh-badge-icon, .open-role-icon { display: flex; align-items: center; justify-content: center; }
+.perk-icon, .cond-icon, .svc-icon, .care-intro-icon { color: #9C7419; }
+.icon-gold   { color: var(--gold); }
+.icon-accent { color: var(--teal); }
+.page-hero-badge .bd-icon { color: var(--gold); font-size: 1.05rem; }
+.phone-icon-wrap .bd-icon, .mobile-call-icon .bd-icon { font-size: 1.1rem; }
+.hhh-sp-num .bd-icon { font-size: 1.3rem; }

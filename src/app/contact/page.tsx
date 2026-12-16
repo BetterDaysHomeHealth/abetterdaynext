@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { ContactFormWrap } from "@/components/ContactFormWrap";
+import { Icon } from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "Contact Us | Better Days Home Health | Hampton Roads, VA",
@@ -19,7 +20,7 @@ export default function ContactPage() {
       {/* PAGE HERO */}
       <section className="page-hero">
         <div className="container page-hero-content">
-          <span className="page-hero-badge">📞 &nbsp; We Are Here to Help</span>
+          <span className="page-hero-badge"><Icon name="phone" /> &nbsp; We Are Here to Help</span>
           <h1>Get in Touch</h1>
           <p>Whether you are requesting care for yourself or a loved one, have insurance questions, or want to join our team, we are ready to help.</p>
         </div>
@@ -42,7 +43,7 @@ export default function ContactPage() {
 
               <div className="contact-info-blocks">
                 <div className="contact-info-block">
-                  <div className="cib-icon">📞</div>
+                  <div className="cib-icon"><Icon name="phone" /></div>
                   <div>
                     <div className="cib-label">Phone</div>
                     <div className="cib-value"><Link href="tel:7577157829">(757) 715-7829</Link></div>
@@ -51,7 +52,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="contact-info-block">
-                  <div className="cib-icon">💌</div>
+                  <div className="cib-icon"><Icon name="mail" /></div>
                   <div>
                     <div className="cib-label">Email</div>
                     <div className="cib-value"><Link href="mailto:admin@abetterdayforyou.com">admin@abetterdayforyou.com</Link></div>
@@ -60,7 +61,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="contact-info-block">
-                  <div className="cib-icon">📍</div>
+                  <div className="cib-icon"><Icon name="map-pin" /></div>
                   <div>
                     <div className="cib-label">Service Area</div>
                     <div className="cib-value">Hampton Roads, Virginia</div>
@@ -69,7 +70,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="contact-info-block">
-                  <div className="cib-icon">🕐</div>
+                  <div className="cib-icon"><Icon name="clock" /></div>
                   <div>
                     <div className="cib-label">Office Hours</div>
                     <div className="cib-value">Mon &ndash; Fri: 8:00 AM &ndash; 5:00 PM</div>
@@ -78,7 +79,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="contact-info-block">
-                  <div className="cib-icon">🎉</div>
+                  <div className="cib-icon"><Icon name="badge-check" /></div>
                   <div>
                     <div className="cib-label">Licensure</div>
                     <div className="cib-value">VDH Licensed Home Health Agency</div>
@@ -89,7 +90,7 @@ export default function ContactPage() {
 
               <div style={{ marginTop: "28px", borderRadius: "16px", overflow: "hidden", border: "1.5px solid var(--border)" }}>
                 <iframe
-                  src="https://maps.google.com/maps?q=Hampton+Roads+Virginia&t=&z=9&ie=UTF8&iwloc=&output=embed"
+                  src="https://maps.google.com/maps?q=Chesapeake,+VA&t=&z=9&ie=UTF8&iwloc=&output=embed"
                   width="100%"
                   height="260"
                   style={{ border: 0, display: "block" }}
@@ -117,17 +118,17 @@ export default function ContactPage() {
         <div className="container">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "32px", textAlign: "center" }} className="reveal">
             <div>
-              <div style={{ fontSize: "2rem", marginBottom: "10px" }}>🏥</div>
+              <div style={{ fontSize: "2rem", marginBottom: "10px" }}><Icon name="shield-check" className="icon-gold" /></div>
               <h4 style={{ color: "var(--white)", fontSize: "1rem", marginBottom: "6px" }}>Medicaid &amp; Sentara</h4>
               <p style={{ color: "rgba(255,255,255,.55)", fontSize: ".86rem" }}>Insurance accepted. We verify benefits at no cost to you.</p>
             </div>
             <div>
-              <div style={{ fontSize: "2rem", marginBottom: "10px" }}>📍</div>
+              <div style={{ fontSize: "2rem", marginBottom: "10px" }}><Icon name="map-pin" className="icon-gold" /></div>
               <h4 style={{ color: "var(--white)", fontSize: "1rem", marginBottom: "6px" }}>Hampton Roads & Beyond</h4>
               <p style={{ color: "rgba(255,255,255,.55)", fontSize: ".86rem" }}>Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, Suffolk, Isle of Wight, and surrounding areas.</p>
             </div>
             <div>
-              <div style={{ fontSize: "2rem", marginBottom: "10px" }}>🕐</div>
+              <div style={{ fontSize: "2rem", marginBottom: "10px" }}><Icon name="clock" className="icon-gold" /></div>
               <h4 style={{ color: "var(--white)", fontSize: "1rem", marginBottom: "6px" }}>Quick Response</h4>
               <p style={{ color: "rgba(255,255,255,.55)", fontSize: ".86rem" }}>We respond to all inquiries within one business day. Urgent needs are addressed same day.</p>
             </div>
@@ -137,7 +138,7 @@ export default function ContactPage() {
 
       <Footer />
       <a href="tel:7577157829" className="mobile-call-bar" aria-label="Call Better Days Home Health">
-        <span className="mobile-call-icon">📞</span>
+        <span className="mobile-call-icon"><Icon name="phone" /></span>
         Call Us &mdash; (757) 715-7829
       </a>
     </>

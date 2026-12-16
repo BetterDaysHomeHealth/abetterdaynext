@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { Icon } from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "For Referring Providers | Better Days Home Health | Hampton Roads, VA",
@@ -25,7 +26,7 @@ export default function ProvidersPage() {
       {/* PAGE HERO */}
       <section className="page-hero">
         <div className="container page-hero-content">
-          <span className="page-hero-badge">🏥 &nbsp; Discharge Planners &amp; Social Workers</span>
+          <span className="page-hero-badge"><Icon name="hospital" /> &nbsp; Discharge Planners &amp; Social Workers</span>
           <h1>Refer a Patient to Better Days</h1>
           <p>Fast intake, reliable communication, and personal care that typically begins within 48 hours. Call us &mdash; we handle everything from there.</p>
           <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", justifyContent: "center", marginTop: "32px" }}>
@@ -48,17 +49,17 @@ export default function ProvidersPage() {
 
           <div className="ins-page-cards">
             <div className="ins-page-card reveal reveal-delay-1">
-              <div className="ins-page-icon" style={{ background: "var(--teal-light)" }}>⚡</div>
+              <div className="ins-page-icon" style={{ background: "var(--teal-light)" }}><Icon name="zap" /></div>
               <h3>Fast Intake</h3>
               <p>We accept referrals by phone. In most cases we confirm eligibility and begin scheduling within the same business day.</p>
             </div>
             <div className="ins-page-card reveal reveal-delay-2">
-              <div className="ins-page-icon" style={{ background: "var(--gold-light)" }}>📋</div>
+              <div className="ins-page-icon" style={{ background: "var(--gold-light)" }}><Icon name="clipboard" /></div>
               <h3>Clear Communication</h3>
               <p>Your team stays informed throughout the care episode. We keep you updated on patient status so your patients don&apos;t fall through the cracks.</p>
             </div>
             <div className="ins-page-card reveal reveal-delay-3">
-              <div className="ins-page-icon" style={{ background: "var(--rose-light)" }}>🧑</div>
+              <div className="ins-page-icon" style={{ background: "var(--rose-light)" }}><Icon name="hand-heart" /></div>
               <h3>Personal Care Services</h3>
               <p>PCA, CNA, and HHA services — bathing, grooming, meal prep, companionship, medication reminders, and light housekeeping for your patients transitioning home.</p>
             </div>
@@ -229,14 +230,14 @@ export default function ProvidersPage() {
                 <span className="hhh-mock-title">Staff Confirmed &#10003;</span>
               </div>
               <div className="hhh-mock-row"><span className="hhh-mk">Staff</span><span className="hhh-mv">Maria T., PCA</span></div>
-              <div className="hhh-mock-row"><span className="hhh-mk">Notified</span><span className="hhh-mv">via SMS &#128241;</span></div>
+              <div className="hhh-mock-row"><span className="hhh-mk">Notified</span><span className="hhh-mv">via SMS</span></div>
               <div className="hhh-mock-row"><span className="hhh-mk">Time to Fill</span><span className="hhh-badge hhh-filled">4 hrs 22 min</span></div>
             </div>
 
             <div className="hhh-stat-strip">
               <div className="hhh-stat-pill"><div className="hhh-sp-num">&lt;24h</div><div className="hhh-sp-lbl">avg. fill time</div></div>
               <div className="hhh-stat-pill"><div className="hhh-sp-num">100%</div><div className="hhh-sp-lbl">digital workflow</div></div>
-              <div className="hhh-stat-pill"><div className="hhh-sp-num">&#128241;</div><div className="hhh-sp-lbl">instant SMS</div></div>
+              <div className="hhh-stat-pill"><div className="hhh-sp-num"><Icon name="phone" /></div><div className="hhh-sp-lbl">instant SMS</div></div>
             </div>
           </div>
         </div>
@@ -252,7 +253,7 @@ export default function ProvidersPage() {
             </div>
             <div className="cta-band-actions">
               <Link href="tel:7577157829" className="cta-phone-link">
-                <span className="phone-icon-wrap">📞</span>
+                <span className="phone-icon-wrap"><Icon name="phone" /></span>
                 (757) 715-7829
               </Link>
               <Link href="/contact" className="btn btn-gold">Send a Message</Link>
@@ -263,7 +264,7 @@ export default function ProvidersPage() {
 
       <Footer />
       <a href="tel:7577157829" className="mobile-call-bar" aria-label="Call Better Days Home Health">
-        <span className="mobile-call-icon">📞</span>
+        <span className="mobile-call-icon"><Icon name="phone" /></span>
         Call Us &mdash; (757) 715-7829
       </a>
     </>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { InsuranceFAQ } from "@/components/InsuranceFAQ";
+import { Icon } from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "Insurance & Coverage | Better Days Home Health | Hampton Roads, VA",
@@ -18,7 +19,7 @@ export default function InsurancePage() {
       {/* PAGE HERO */}
       <section className="page-hero">
         <div className="container page-hero-content">
-          <span className="page-hero-badge">📋 &nbsp; Medicaid &bull; Sentara &bull; Commercial &bull; Private Pay</span>
+          <span className="page-hero-badge"><Icon name="clipboard" /> &nbsp; Medicaid &bull; Sentara &bull; Commercial &bull; Private Pay</span>
           <h1>Insurance &amp; Coverage</h1>
           <p>We accept Medicaid, Sentara, and most commercial plans. Quality personal home care should be accessible to every family in Hampton Roads.</p>
         </div>
@@ -37,7 +38,7 @@ export default function InsurancePage() {
 
           <div className="ins-page-cards">
             <div className="ins-page-card reveal reveal-delay-1">
-              <div className="ins-page-icon" style={{ background: "#E0F5F3" }}>🏥</div>
+              <div className="ins-page-icon" style={{ background: "var(--teal-light)" }}><Icon name="hospital" /></div>
               <h3>Medicaid</h3>
               <p>We are a participating Virginia Medicaid provider. Medicaid can cover personal care aide services for eligible patients through the CCC Plus Waiver and other programs.</p>
               <ul className="ins-page-list">
@@ -49,7 +50,7 @@ export default function InsurancePage() {
             </div>
 
             <div className="ins-page-card reveal reveal-delay-2" style={{ borderColor: "var(--teal)", boxShadow: "0 0 0 1px var(--teal)" }}>
-              <div className="ins-page-icon" style={{ background: "var(--gold-light)" }}>📋</div>
+              <div className="ins-page-icon" style={{ background: "var(--gold-light)" }}><Icon name="shield-check" /></div>
               <h3>Sentara Health Plans</h3>
               <p>Better Days Home Health is an in-network provider for Sentara Health Plans, one of the leading health systems in Hampton Roads. Sentara members can access our personal care services with in-network cost sharing.</p>
               <ul className="ins-page-list">
@@ -61,7 +62,7 @@ export default function InsurancePage() {
             </div>
 
             <div className="ins-page-card reveal reveal-delay-3">
-              <div className="ins-page-icon" style={{ background: "var(--rose-light)" }}>💲</div>
+              <div className="ins-page-icon" style={{ background: "var(--rose-light)" }}><Icon name="clipboard" /></div>
               <h3>Commercial Insurance</h3>
               <p>We accept most major commercial health insurance plans. Our billing team will verify your benefits before care begins, so you have a clear picture of your coverage and any cost-sharing responsibilities.</p>
               <ul className="ins-page-list">
@@ -73,7 +74,7 @@ export default function InsurancePage() {
             </div>
 
             <div className="ins-page-card reveal reveal-delay-4">
-              <div className="ins-page-icon" style={{ background: "#EEF2FF" }}>💵</div>
+              <div className="ins-page-icon" style={{ background: "var(--gold-light)" }}><Icon name="wallet" /></div>
               <h3>Private Pay</h3>
               <p>For patients who prefer to self-pay or whose insurance does not cover a specific service, we offer flexible private pay arrangements. Our team will work with you to find an affordable schedule that meets your care needs.</p>
               <ul className="ins-page-list">
@@ -104,7 +105,7 @@ export default function InsurancePage() {
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px" }} className="reveal">
             <div style={{ background: "var(--white)", borderRadius: "20px", padding: "32px 28px", border: "1.5px solid var(--border)" }}>
-              <div style={{ fontSize: "1.8rem", marginBottom: "14px" }}>🏥</div>
+              <div style={{ fontSize: "1.8rem", marginBottom: "14px" }}><Icon name="hospital" className="icon-accent" /></div>
               <h3 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--navy)", marginBottom: "16px" }}>Medicaid Eligibility (CCC Plus Waiver)</h3>
               <p style={{ color: "var(--muted)", fontSize: ".9rem", marginBottom: "16px" }}>Virginia Medicaid personal care coverage through the CCC Plus Waiver generally requires:</p>
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -117,7 +118,7 @@ export default function InsurancePage() {
             </div>
 
             <div style={{ background: "var(--white)", borderRadius: "20px", padding: "32px 28px", border: "1.5px solid var(--border)" }}>
-              <div style={{ fontSize: "1.8rem", marginBottom: "14px" }}>📋</div>
+              <div style={{ fontSize: "1.8rem", marginBottom: "14px" }}><Icon name="wallet" className="icon-accent" /></div>
               <h3 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--navy)", marginBottom: "16px" }}>Commercial &amp; Private Pay</h3>
               <p style={{ color: "var(--muted)", fontSize: ".9rem", marginBottom: "16px" }}>For Sentara and commercial insurance plans, personal care coverage varies by plan. We verify benefits for you. Common qualifying factors include:</p>
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -193,7 +194,7 @@ export default function InsurancePage() {
             </div>
             <div className="cta-band-actions">
               <Link href="tel:7577157829" className="cta-phone-link">
-                <span className="phone-icon-wrap">📞</span>
+                <span className="phone-icon-wrap"><Icon name="phone" /></span>
                 (757) 715-7829
               </Link>
               <Link href="/contact" className="btn btn-gold">Contact Us</Link>
@@ -204,7 +205,7 @@ export default function InsurancePage() {
 
       <Footer />
       <a href="tel:7577157829" className="mobile-call-bar" aria-label="Call Better Days Home Health">
-        <span className="mobile-call-icon">📞</span>
+        <span className="mobile-call-icon"><Icon name="phone" /></span>
         Call Us &mdash; (757) 715-7829
       </a>
     </>

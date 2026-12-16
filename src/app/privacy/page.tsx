@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { Icon } from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Better Days Home Health | Hampton Roads, VA",
@@ -17,7 +18,7 @@ export default function PrivacyPage() {
       {/* PAGE HERO */}
       <section className="page-hero no-arch">
         <div className="container page-hero-content">
-          <span className="page-hero-badge">🔒 &nbsp; Privacy &amp; Data Protection</span>
+          <span className="page-hero-badge"><Icon name="lock" /> &nbsp; Privacy &amp; Data Protection</span>
           <h1>Privacy Policy</h1>
           <p>How we collect, use, and protect your information when you interact with Better Days Home Health.</p>
         </div>
@@ -145,7 +146,7 @@ export default function PrivacyPage() {
             </div>
             <div className="cta-band-actions">
               <Link href="tel:7577157829" className="cta-phone-link">
-                <span className="phone-icon-wrap">📞</span>
+                <span className="phone-icon-wrap"><Icon name="phone" /></span>
                 (757) 715-7829
               </Link>
               <Link href="/contact" className="btn btn-gold">Contact Us</Link>
@@ -156,7 +157,7 @@ export default function PrivacyPage() {
 
       <Footer />
       <a href="tel:7577157829" className="mobile-call-bar" aria-label="Call Better Days Home Health">
-        <span className="mobile-call-icon">📞</span>
+        <span className="mobile-call-icon"><Icon name="phone" /></span>
         Call Us &mdash; (757) 715-7829
       </a>
     </>

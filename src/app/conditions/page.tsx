@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { Icon, type IconName } from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "Who We Help | Better Days Home Health | Hampton Roads, VA",
@@ -11,73 +12,73 @@ export const metadata: Metadata = {
 
 const conditions = [
   {
-    icon: "👴",
+    icon: "house",
     title: "Aging in Place",
     desc: "Seniors who want to remain safely and independently in their own home benefit from personal care aides who assist with daily routines, provide companionship, and help reduce fall risks.",
     tags: ["Personal Care Aide", "Companionship", "Light Housekeeping"],
   },
   {
-    icon: "🐘",
+    icon: "brain",
     title: "Dementia & Alzheimer's",
     desc: "Patients with cognitive decline benefit from structured personal care, consistent routines, medication reminders, and compassionate companionship that preserves dignity and provides family caregiver relief.",
     tags: ["Personal Care Aide", "Companionship", "Medication Reminders"],
   },
   {
-    icon: "🧬",
+    icon: "activity",
     title: "Parkinson's Disease & MS",
     desc: "Patients with Parkinson's or multiple sclerosis need daily personal care support — bathing, dressing, mobility assistance — from aides who understand their unique challenges and pace their care accordingly.",
     tags: ["Personal Care Aide", "CNA", "Companionship"],
   },
   {
-    icon: "🏥",
+    icon: "hospital",
     title: "Post-Hospital Recovery",
     desc: "After a hospital discharge, patients often need daily support with bathing, meal prep, and light housekeeping while they regain strength. Our aides provide that bridge care at home.",
     tags: ["Personal Care Aide", "Meal Preparation", "Light Housekeeping"],
   },
   {
-    icon: "❤️",
+    icon: "heart-pulse",
     title: "Congestive Heart Failure (CHF)",
     desc: "Patients managing CHF benefit from daily personal care support, assistance with low-sodium meal preparation, and consistent companionship that helps them stay active and engaged at home.",
     tags: ["Personal Care Aide", "Meal Preparation", "Companionship"],
   },
   {
-    icon: "🫁",
+    icon: "wind",
     title: "COPD & Respiratory Disease",
     desc: "Patients with COPD or other respiratory conditions benefit from personal care aides who assist with daily activities that have become difficult, reducing exertion and supporting quality of life at home.",
     tags: ["Personal Care Aide", "Light Housekeeping", "Meal Preparation"],
   },
   {
-    icon: "💉",
+    icon: "droplet",
     title: "Diabetes Management Support",
     desc: "Our aides support diabetic patients with healthy meal preparation, medication reminders, and daily living assistance — helping them maintain routines that support their treatment plan.",
     tags: ["Meal Preparation", "Medication Reminders", "Personal Care Aide"],
   },
   {
-    icon: "🤕",
+    icon: "bandage",
     title: "Injury & Fall Recovery",
     desc: "Patients recovering from a fall or injury benefit from daily personal care support while rebuilding confidence and strength. Our aides help with bathing, dressing, and safe mobility at home.",
     tags: ["Personal Care Aide", "CNA", "Companionship"],
   },
   {
-    icon: "🦠",
+    icon: "ribbon",
     title: "Cancer & Oncology Support",
     desc: "Cancer patients undergoing treatment or in recovery often need help with daily activities due to fatigue. Our aides provide compassionate personal care and meaningful companionship during a difficult time.",
     tags: ["Personal Care Aide", "Companionship", "Meal Preparation"],
   },
   {
-    icon: "🧠",
+    icon: "brain",
     title: "Stroke Recovery",
     desc: "Stroke survivors often need personal care aide support — bathing, dressing, grooming — while they rebuild daily independence. Our aides are patient, consistent, and trained to support neurological recovery.",
     tags: ["Personal Care Aide", "CNA", "Companionship"],
   },
   {
-    icon: "👪",
+    icon: "users",
     title: "Family Caregiver Relief",
     desc: "Family caregivers need rest too. Our aides provide respite care so family members can step away with confidence, knowing their loved one is in compassionate, capable hands.",
     tags: ["Respite Care", "Personal Care Aide", "Companionship"],
   },
   {
-    icon: "💌",
+    icon: "message-heart",
     title: "Social Isolation & Loneliness",
     desc: "Isolation and loneliness have real health consequences for older adults. Our companionship services provide meaningful social engagement, conversation, and connection that improves well-being.",
     tags: ["Companionship", "Personal Care Aide", "Appointment Accompaniment"],
@@ -92,7 +93,7 @@ export default function ConditionsPage() {
       {/* PAGE HERO */}
       <section className="page-hero no-arch">
         <div className="container page-hero-content">
-          <span className="page-hero-badge">🧑 &nbsp; Who We Help</span>
+          <span className="page-hero-badge"><Icon name="users" /> &nbsp; Who We Help</span>
           <h1>Who We Help</h1>
           <p>From aging in place to recovering after illness &mdash; our certified personal care aides support patients and families across Hampton Roads wherever they are in life.</p>
         </div>
@@ -111,12 +112,12 @@ export default function ConditionsPage() {
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "20px" }} className="reveal">
             {[
-              { icon: "🧑", title: "Personal Care Aides", sub: "PCA, CNA & HHA services at home" },
-              { icon: "👪", title: "Family Relief", sub: "Respite care when caregivers need a break" },
-              { icon: "💌", title: "Companionship", sub: "Meaningful connection and daily engagement" },
+              { icon: "hand-heart", title: "Personal Care Aides", sub: "PCA, CNA & HHA services at home" },
+              { icon: "users", title: "Family Relief", sub: "Respite care when caregivers need a break" },
+              { icon: "message-heart", title: "Companionship", sub: "Meaningful connection and daily engagement" },
             ].map((item) => (
               <div key={item.title} style={{ background: "var(--white)", border: "1.5px solid var(--border)", borderRadius: "16px", padding: "24px", textAlign: "center" }}>
-                <div style={{ fontSize: "2rem", marginBottom: "10px" }}>{item.icon}</div>
+                <div style={{ fontSize: "2rem", marginBottom: "10px" }}><Icon name={item.icon as IconName} className="icon-gold" /></div>
                 <h4 style={{ color: "var(--navy)", fontSize: ".95rem", marginBottom: "6px" }}>{item.title}</h4>
                 <p style={{ color: "var(--muted)", fontSize: ".82rem" }}>{item.sub}</p>
               </div>
@@ -139,7 +140,7 @@ export default function ConditionsPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(300px,1fr))", gap: "22px" }}>
             {conditions.map((cond, i) => (
               <div key={cond.title} className={`cond-card reveal reveal-delay-${(i % 3) + 1}`}>
-                <div className="cond-icon">{cond.icon}</div>
+                <div className="cond-icon"><Icon name={cond.icon as IconName} /></div>
                 <h3>{cond.title}</h3>
                 <p>{cond.desc}</p>
                 <div className="cond-tags">
@@ -196,7 +197,7 @@ export default function ConditionsPage() {
             </div>
             <div className="cta-band-actions">
               <Link href="tel:7577157829" className="cta-phone-link">
-                <span className="phone-icon-wrap">📞</span>
+                <span className="phone-icon-wrap"><Icon name="phone" /></span>
                 (757) 715-7829
               </Link>
               <Link href="/contact" className="btn btn-gold">Contact Us Today</Link>
@@ -207,7 +208,7 @@ export default function ConditionsPage() {
 
       <Footer />
       <a href="tel:7577157829" className="mobile-call-bar" aria-label="Call Better Days Home Health">
-        <span className="mobile-call-icon">📞</span>
+        <span className="mobile-call-icon"><Icon name="phone" /></span>
         Call Us &mdash; (757) 715-7829
       </a>
     </>
