@@ -170,6 +170,78 @@ export default function ProvidersPage() {
         </div>
       </section>
 
+      {/* ── HOME HEALTH HUB PROMO ── */}
+      <section className="hhh-promo">
+        <div className="hhh-glow-orb hhh-orb-1" />
+        <div className="hhh-glow-orb hhh-orb-2" />
+        <div className="container hhh-promo-inner reveal">
+          <div className="hhh-promo-text">
+            <div style={{ marginBottom: "20px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "11px", marginBottom: "12px" }}>
+                <img src="/hhh-logo.png" alt="HomeHealthHub" style={{ width: "44px", height: "44px", borderRadius: "50%", flexShrink: 0 }} />
+                <span style={{ color: "#fff", fontWeight: 700, fontSize: "1.2rem", letterSpacing: "-0.3px" }}>HomeHealthHub</span>
+              </div>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", border: "1px solid rgba(255,255,255,.2)", borderRadius: "50px", padding: "6px 16px", fontSize: ".82rem", color: "rgba(255,255,255,.85)" }}>
+                <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#4ade80", flexShrink: 0, display: "inline-block" }} />
+                SMS-Powered Staffing for Home Health Agencies
+              </div>
+            </div>
+<h2 className="hhh-headline">The Technology<br />Behind Our Speed</h2>
+            <p className="hhh-lead">
+              We staff cases faster because we built the platform to do it.{" "}
+              <strong>Home Health Hub</strong> is the care coordination engine powering Better Days &mdash;
+              and agencies nationwide.
+            </p>
+            <ul className="hhh-feature-list">
+              <li><span className="hhh-check">&#10003;</span> Match qualified staff to open cases in hours, not days</li>
+              <li><span className="hhh-check">&#10003;</span> Automated SMS to credentialed, available staff</li>
+              <li><span className="hhh-check">&#10003;</span> Built-in document verification &amp; credentialing gate</li>
+              <li><span className="hhh-check">&#10003;</span> Admin creates cases &mdash; HHH instantly notifies matching qualified staff</li>
+              <li><span className="hhh-check">&#10003;</span> Case tracking, reporting &amp; insurance verification</li>
+            </ul>
+            <div className="hhh-cta-row">
+              <a href="https://homehealthhub.care" target="_blank" rel="noopener" className="btn-hhh">
+                Explore Home Health Hub &rarr;
+              </a>
+              <span className="hhh-sub">Built for agencies of every size &bull; Nationwide</span>
+            </div>
+          </div>
+
+          <div className="hhh-mockup">
+            <div className="hhh-mock-card hhh-mock-top">
+              <div className="hhh-mock-titlebar">
+                <span className="hhh-dot red" /><span className="hhh-dot amber" /><span className="hhh-dot green" />
+                <span className="hhh-mock-title">New Case Received</span>
+              </div>
+              <div className="hhh-mock-row"><span className="hhh-mk">Service</span><span className="hhh-mv">Personal Care Aide</span></div>
+              <div className="hhh-mock-row"><span className="hhh-mk">Location</span><span className="hhh-mv">Virginia Beach, VA</span></div>
+              <div className="hhh-mock-row"><span className="hhh-mk">Status</span><span className="hhh-badge hhh-open">Open</span></div>
+            </div>
+
+            <div className="hhh-flow-arrow">
+              <div className="hhh-flow-line" />
+              <div className="hhh-flow-label">Matching staff<span className="hhh-blink">...</span></div>
+            </div>
+
+            <div className="hhh-mock-card hhh-mock-bottom">
+              <div className="hhh-mock-titlebar">
+                <span className="hhh-dot red" /><span className="hhh-dot amber" /><span className="hhh-dot green" />
+                <span className="hhh-mock-title">Staff Confirmed &#10003;</span>
+              </div>
+              <div className="hhh-mock-row"><span className="hhh-mk">Staff</span><span className="hhh-mv">Maria T., PCA</span></div>
+              <div className="hhh-mock-row"><span className="hhh-mk">Notified</span><span className="hhh-mv">via SMS &#128241;</span></div>
+              <div className="hhh-mock-row"><span className="hhh-mk">Time to Fill</span><span className="hhh-badge hhh-filled">4 hrs 22 min</span></div>
+            </div>
+
+            <div className="hhh-stat-strip">
+              <div className="hhh-stat-pill"><div className="hhh-sp-num">&lt;24h</div><div className="hhh-sp-lbl">avg. fill time</div></div>
+              <div className="hhh-stat-pill"><div className="hhh-sp-num">100%</div><div className="hhh-sp-lbl">digital workflow</div></div>
+              <div className="hhh-stat-pill"><div className="hhh-sp-num">&#128241;</div><div className="hhh-sp-lbl">instant SMS</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA BAND */}
       <section className="section cta-band">
         <div className="container">
