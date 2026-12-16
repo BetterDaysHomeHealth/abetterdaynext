@@ -2,6 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import {
+  Activity, BadgeCheck, Brain, Check, ClipboardList, CreditCard, HandHeart, HeartPulse,
+  Hospital, House, Landmark, MapPin, Phone, ShieldCheck, ShieldPlus, Users, Wallet,
+} from "lucide-react";
 
 export default function HomePage() {
   return (
@@ -9,23 +13,7 @@ export default function HomePage() {
       <Nav />
 
       {/* ── HERO ── */}
-      <section
-        id="hero"
-        style={{
-          backgroundImage: "url('/hero-photo.jpg')",
-          backgroundSize: "cover",
-          backgroundPosition: "center 65%",
-        }}
-      >
-        <div className="hero-overlay" />
-        <div className="hero-glow" />
-        <div className="hero-bg-rings">
-          <div className="hero-ring" />
-          <div className="hero-ring" />
-          <div className="hero-ring" />
-          <div className="hero-ring" />
-        </div>
-
+      <section id="hero">
         <div className="container hero-inner">
           <div>
             <Image
@@ -54,60 +42,39 @@ export default function HomePage() {
 
             <div className="hero-actions">
               <Link href="/contact" className="btn btn-primary">Get Started Today</Link>
-              <Link href="tel:7577157829" className="btn btn-outline">(757) 715-7829</Link>
+              <Link href="tel:7577157829" className="btn btn-outline-dark"><Phone size={17} strokeWidth={2.2} /> (757) 715-7829</Link>
             </div>
 
             <div className="hero-trust">
               <div className="hero-trust-item">
-                <span className="hero-trust-check">&#10003;</span>
+                <span className="hero-trust-check"><Check size={12} strokeWidth={3} /></span>
                 VDH Licensed Agency
               </div>
               <div className="hero-trust-item">
-                <span className="hero-trust-check">&#10003;</span>
+                <span className="hero-trust-check"><Check size={12} strokeWidth={3} /></span>
                 Medicaid &amp; Sentara Accepted
               </div>
               <div className="hero-trust-item">
-                <span className="hero-trust-check">&#10003;</span>
+                <span className="hero-trust-check"><Check size={12} strokeWidth={3} /></span>
                 Certified Personal Care Aides
               </div>
             </div>
           </div>
 
-          <div className="hero-cards">
-            <div className="hero-card">
-              <div className="hero-card-icon teal">&#128116;</div>
-              <div>
-                <h4>Personal Care Aides</h4>
-                <p>PCA, CNA, and HHA services for bathing, grooming, and daily living</p>
-              </div>
-              <span className="hero-card-badge">PCA / CNA</span>
+          <div className="hero-visual" aria-hidden="true">
+            <div className="hero-sun" />
+            <div className="hero-photo hero-photo-main">
+              <Image src="/better-days-living-room.avif" alt="" width={375} height={482} priority />
             </div>
-
-            <div className="hero-card">
-              <div className="hero-card-icon gold">&#127869;</div>
-              <div>
-                <h4>Meal Preparation</h4>
-                <p>Nutritious meals planned and prepared in your home</p>
-              </div>
-              <span className="hero-card-badge">Support</span>
+            <div className="hero-photo hero-photo-small">
+              <Image src="/better-days-kitchen.avif" alt="" width={375} height={482} />
             </div>
-
-            <div className="hero-card">
-              <div className="hero-card-icon blue">&#128149;</div>
+            <div className="hero-float-card">
+              <span className="hero-float-icon"><ShieldCheck size={22} strokeWidth={2} /></span>
               <div>
-                <h4>Companionship</h4>
-                <p>Meaningful connection and engagement to reduce isolation</p>
+                <strong>VDH Licensed Agency</strong>
+                <span>Medicaid &amp; Sentara accepted</span>
               </div>
-              <span className="hero-card-badge">Support</span>
-            </div>
-
-            <div className="hero-card">
-              <div className="hero-card-icon teal">&#128205;</div>
-              <div>
-                <h4>Hampton Roads &amp; Beyond</h4>
-                <p>Proudly serving Hampton Roads and surrounding areas</p>
-              </div>
-              <span className="hero-card-badge">Local Care</span>
             </div>
           </div>
         </div>
@@ -140,7 +107,7 @@ export default function HomePage() {
       {/* ── ABOUT ── */}
       <section className="section" id="about">
         <div className="container">
-          <div className="about-grid">
+          <div className="about-grid about-grid-split">
             <div className="about-left reveal">
               <span className="eyebrow">About Us</span>
               <h2
@@ -170,14 +137,29 @@ export default function HomePage() {
               <Link href="/about" className="btn btn-outline-dark">Our Full Story &rarr;</Link>
             </div>
 
+            <div className="about-right reveal reveal-delay-2">
+              <figure className="owner-card">
+                <div className="owner-photo">
+                  <Image src="/jessica-owner.avif" alt="Jessica Curran, Owner and Founder of Better Days Home Health" width={375} height={915} />
+                </div>
+                <figcaption className="owner-caption">
+                  <strong>Jessica Curran</strong>
+                  <span>Owner &amp; Founder</span>
+                </figcaption>
+              </figure>
+            </div>
+
           </div>
         </div>
       </section>
 
       {/* ── SERVICES OVERVIEW ── */}
       <section className="section services-overview">
-        <div className="container">
-          <div className="reveal" style={{ textAlign: "center", marginBottom: "52px" }}>
+        <div className="container svc-split">
+          <div className="svc-split-photo reveal">
+            <Image src="/aide-smiling-at-client.avif" alt="A Better Days caregiver smiling with a client" width={375} height={296} />
+          </div>
+          <div className="svc-split-body reveal reveal-delay-2">
             <span className="eyebrow">What We Offer</span>
             <h2
               className="display"
@@ -185,106 +167,20 @@ export default function HomePage() {
             >
               Personal Care Services
             </h2>
-            <p style={{ color: "var(--muted)", maxWidth: "560px", margin: "0 auto" }}>
+            <p style={{ color: "var(--muted)", marginBottom: "26px" }}>
               Compassionate daily living support from certified aides who treat every patient like family &mdash; so you or your loved one can remain safely at home.
             </p>
-          </div>
-
-          <div style={{ maxWidth: "600px", margin: "0 auto" }}>
-            <div className="svc-overview-card reveal">
-              <div className="svc-overview-header gold-bg">
-                <div className="svc-overview-icon-wrap gold">&#128116;</div>
-                <h3>Personal Care Services</h3>
-                <p>Compassionate daily living support from certified aides who treat every patient like family.</p>
-              </div>
-              <div className="svc-overview-body">
-                <ul className="svc-list">
-                  <li>Personal Care Aides (PCA)</li>
-                  <li>Certified Nursing Assistants (CNA)</li>
-                  <li>Home Health Aides (HHA)</li>
-                  <li>Meal Preparation</li>
-                  <li>Companionship</li>
-                  <li>Appointment Accompaniment</li>
-                  <li>Light Housekeeping</li>
-                  <li>Medication Reminders</li>
-                </ul>
-                <Link href="/services" className="btn btn-primary" style={{ width: "100%", justifyContent: "center" }}>
-                  View All Services &rarr;
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── HOME HEALTH HUB PROMO ── */}
-      <section className="hhh-promo">
-        <div className="hhh-glow-orb hhh-orb-1" />
-        <div className="hhh-glow-orb hhh-orb-2" />
-        <div className="container hhh-promo-inner reveal">
-          <div className="hhh-promo-text">
-            <div style={{ marginBottom: "20px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "11px", marginBottom: "12px" }}>
-                <img src="/hhh-logo.png" alt="HomeHealthHub" style={{ width: "44px", height: "44px", borderRadius: "50%", flexShrink: 0 }} />
-                <span style={{ color: "#fff", fontWeight: 700, fontSize: "1.2rem", letterSpacing: "-0.3px" }}>HomeHealthHub</span>
-              </div>
-              <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", border: "1px solid rgba(255,255,255,.2)", borderRadius: "50px", padding: "6px 16px", fontSize: ".82rem", color: "rgba(255,255,255,.85)" }}>
-                <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#4ade80", flexShrink: 0, display: "inline-block" }} />
-                SMS-Powered Staffing for Home Health Agencies
-              </div>
-            </div>
-<h2 className="hhh-headline">The Technology<br />Behind Our Speed</h2>
-            <p className="hhh-lead">
-              We staff cases faster because we built the platform to do it.{" "}
-              <strong>Home Health Hub</strong> is the care coordination engine powering Better Days &mdash;
-              and agencies nationwide.
-            </p>
-            <ul className="hhh-feature-list">
-              <li><span className="hhh-check">&#10003;</span> Match qualified staff to open cases in hours, not days</li>
-              <li><span className="hhh-check">&#10003;</span> Automated SMS to credentialed, available staff</li>
-              <li><span className="hhh-check">&#10003;</span> Built-in document verification &amp; credentialing gate</li>
-              <li><span className="hhh-check">&#10003;</span> Admin creates cases &mdash; HHH instantly notifies matching qualified staff</li>
-              <li><span className="hhh-check">&#10003;</span> Case tracking, reporting &amp; insurance verification</li>
+            <ul className="svc-list">
+              <li>Personal Care Aides (PCA)</li>
+              <li>Certified Nursing Assistants (CNA)</li>
+              <li>Home Health Aides (HHA)</li>
+              <li>Meal Preparation</li>
+              <li>Companionship</li>
+              <li>Appointment Accompaniment</li>
+              <li>Light Housekeeping</li>
+              <li>Medication Reminders</li>
             </ul>
-            <div className="hhh-cta-row">
-              <a href="https://homehealthhub.care" target="_blank" rel="noopener" className="btn-hhh">
-                Explore Home Health Hub &rarr;
-              </a>
-              <span className="hhh-sub">Built for agencies of every size &bull; Nationwide</span>
-            </div>
-          </div>
-
-          <div className="hhh-mockup">
-            <div className="hhh-mock-card hhh-mock-top">
-              <div className="hhh-mock-titlebar">
-                <span className="hhh-dot red" /><span className="hhh-dot amber" /><span className="hhh-dot green" />
-                <span className="hhh-mock-title">New Case Received</span>
-              </div>
-              <div className="hhh-mock-row"><span className="hhh-mk">Service</span><span className="hhh-mv">Personal Care Aide</span></div>
-              <div className="hhh-mock-row"><span className="hhh-mk">Location</span><span className="hhh-mv">Virginia Beach, VA</span></div>
-              <div className="hhh-mock-row"><span className="hhh-mk">Status</span><span className="hhh-badge hhh-open">Open</span></div>
-            </div>
-
-            <div className="hhh-flow-arrow">
-              <div className="hhh-flow-line" />
-              <div className="hhh-flow-label">Matching staff<span className="hhh-blink">...</span></div>
-            </div>
-
-            <div className="hhh-mock-card hhh-mock-bottom">
-              <div className="hhh-mock-titlebar">
-                <span className="hhh-dot red" /><span className="hhh-dot amber" /><span className="hhh-dot green" />
-                <span className="hhh-mock-title">Staff Confirmed &#10003;</span>
-              </div>
-              <div className="hhh-mock-row"><span className="hhh-mk">Staff</span><span className="hhh-mv">Maria T., PCA</span></div>
-              <div className="hhh-mock-row"><span className="hhh-mk">Notified</span><span className="hhh-mv">via SMS &#128241;</span></div>
-              <div className="hhh-mock-row"><span className="hhh-mk">Time to Fill</span><span className="hhh-badge hhh-filled">4 hrs 22 min</span></div>
-            </div>
-
-            <div className="hhh-stat-strip">
-              <div className="hhh-stat-pill"><div className="hhh-sp-num">&lt;24h</div><div className="hhh-sp-lbl">avg. fill time</div></div>
-              <div className="hhh-stat-pill"><div className="hhh-sp-num">100%</div><div className="hhh-sp-lbl">digital workflow</div></div>
-              <div className="hhh-stat-pill"><div className="hhh-sp-num">&#128241;</div><div className="hhh-sp-lbl">instant SMS</div></div>
-            </div>
+            <Link href="/services" className="btn btn-primary">View All Services &rarr;</Link>
           </div>
         </div>
       </section>
@@ -305,32 +201,32 @@ export default function HomePage() {
 
           <div className="why-grid">
             <div className="why-card reveal reveal-delay-1">
-              <div className="why-num">01</div>
+              <div className="why-icon"><ShieldCheck size={24} strokeWidth={1.8} /></div>
               <h4>VDH Licensed &amp; Compliant</h4>
               <p>We are fully licensed by the Virginia Department of Health, ensuring your family receives care that meets the highest regulatory and safety standards.</p>
             </div>
             <div className="why-card reveal reveal-delay-2">
-              <div className="why-num">02</div>
+              <div className="why-icon"><BadgeCheck size={24} strokeWidth={1.8} /></div>
               <h4>Certified, Compassionate Aides</h4>
               <p>Our PCAs, CNAs, and HHAs are certified, background-checked, and selected not just for their credentials but for their character and warmth.</p>
             </div>
             <div className="why-card reveal reveal-delay-3">
-              <div className="why-num">03</div>
+              <div className="why-icon"><Wallet size={24} strokeWidth={1.8} /></div>
               <h4>Insurance &amp; Medicaid Ready</h4>
               <p>We accept Medicaid, Sentara, and most commercial insurance plans, making quality home care accessible and affordable for families across Hampton Roads.</p>
             </div>
             <div className="why-card reveal reveal-delay-1">
-              <div className="why-num">04</div>
+              <div className="why-icon"><ClipboardList size={24} strokeWidth={1.8} /></div>
               <h4>Personalized Care Plans</h4>
               <p>No two patients are the same. We match each client with the right aide and build a schedule that fits their daily routine and unique needs.</p>
             </div>
             <div className="why-card reveal reveal-delay-2">
-              <div className="why-num">05</div>
+              <div className="why-icon"><MapPin size={24} strokeWidth={1.8} /></div>
               <h4>Rooted in Hampton Roads</h4>
               <p>Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, Suffolk, and Isle of Wight &mdash; we come to you wherever you call home.</p>
             </div>
             <div className="why-card reveal reveal-delay-3">
-              <div className="why-num">06</div>
+              <div className="why-icon"><HandHeart size={24} strokeWidth={1.8} /></div>
               <h4>Compassion at Every Visit</h4>
               <p>Our caregivers are chosen not just for their certifications, but for the genuine human connection they bring to every visit.</p>
             </div>
@@ -339,7 +235,7 @@ export default function HomePage() {
       </section>
 
       {/* ── WHO WE HELP ── */}
-      <section className="section" style={{ background: "var(--cream)" }}>
+      <section className="section" style={{ background: "var(--cream-dark)" }}>
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: "52px" }} className="reveal">
             <div className="eyebrow">Who We Help</div>
@@ -353,34 +249,34 @@ export default function HomePage() {
               From aging in place to recovering at home &mdash; we meet patients and families wherever they are.
             </p>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(200px,1fr))", gap: "16px" }}>
+          <div className="who-grid">
             <div className="who-card reveal reveal-delay-1">
-              <div className="who-icon">👴</div>
+              <div className="who-icon"><House size={24} strokeWidth={1.8} /></div>
               <h4>Aging in Place</h4>
               <p>Helping seniors stay safely and comfortably in their own homes with personal care, companionship, and daily support.</p>
             </div>
             <div className="who-card reveal reveal-delay-2">
-              <div className="who-icon">🐘</div>
+              <div className="who-icon"><Brain size={24} strokeWidth={1.8} /></div>
               <h4>Dementia &amp; Alzheimer&apos;s</h4>
               <p>Structured personal care, medication reminders, and compassionate companionship that preserves dignity and provides family relief.</p>
             </div>
             <div className="who-card reveal reveal-delay-3">
-              <div className="who-icon">🏥</div>
+              <div className="who-icon"><Hospital size={24} strokeWidth={1.8} /></div>
               <h4>Post-Hospital Recovery</h4>
               <p>Personal care aide support — bathing, meals, light housekeeping — while recovering from surgery or illness at home.</p>
             </div>
             <div className="who-card reveal reveal-delay-4">
-              <div className="who-icon">🩺</div>
+              <div className="who-icon"><HeartPulse size={24} strokeWidth={1.8} /></div>
               <h4>Chronic Illness Support</h4>
               <p>Daily living support for patients managing diabetes, heart failure, COPD, and other conditions at home.</p>
             </div>
             <div className="who-card reveal reveal-delay-1">
-              <div className="who-icon">🧬</div>
+              <div className="who-icon"><Activity size={24} strokeWidth={1.8} /></div>
               <h4>Parkinson&apos;s &amp; MS</h4>
               <p>Personal care and companionship that helps patients with neurological conditions maintain comfort and safety at home.</p>
             </div>
             <div className="who-card reveal reveal-delay-2">
-              <div className="who-icon">👪</div>
+              <div className="who-icon"><Users size={24} strokeWidth={1.8} /></div>
               <h4>Family Caregiver Relief</h4>
               <p>Respite care for family members — a trusted aide steps in so you can rest, knowing your loved one is in good hands.</p>
             </div>
@@ -389,7 +285,7 @@ export default function HomePage() {
       </section>
 
       {/* ── HOW TO GET STARTED ── */}
-      <section className="section" style={{ background: "var(--cream-dark)" }}>
+      <section className="section" style={{ background: "var(--cream)" }}>
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: "52px" }} className="reveal">
             <div className="eyebrow">Getting Started</div>
@@ -514,22 +410,22 @@ export default function HomePage() {
 
           <div className="ins-strip-cards">
             <div className="ins-strip-card reveal reveal-delay-1">
-              <div className="ins-strip-icon">&#127973;</div>
+              <div className="ins-strip-icon"><Landmark size={26} strokeWidth={1.8} /></div>
               <h4>Medicaid</h4>
               <p>Virginia Medicaid accepted</p>
             </div>
             <div className="ins-strip-card reveal reveal-delay-2">
-              <div className="ins-strip-icon">&#128203;</div>
+              <div className="ins-strip-icon"><ShieldPlus size={26} strokeWidth={1.8} /></div>
               <h4>Sentara Health</h4>
               <p>In-network Sentara provider</p>
             </div>
             <div className="ins-strip-card reveal reveal-delay-3">
-              <div className="ins-strip-icon">&#128178;</div>
+              <div className="ins-strip-icon"><CreditCard size={26} strokeWidth={1.8} /></div>
               <h4>Commercial Plans</h4>
               <p>Most major insurance plans</p>
             </div>
             <div className="ins-strip-card reveal reveal-delay-4">
-              <div className="ins-strip-icon">&#128181;</div>
+              <div className="ins-strip-icon"><Wallet size={26} strokeWidth={1.8} /></div>
               <h4>Private Pay</h4>
               <p>Flexible self-pay options</p>
             </div>
@@ -552,20 +448,20 @@ export default function HomePage() {
               </h2>
               <p>Better Days Home Health proudly serves families throughout the greater Hampton Roads region of Virginia.</p>
               <div className="city-grid">
-                <div className="city-pill"><span className="city-pin">&#128205;</span> Virginia Beach</div>
-                <div className="city-pill"><span className="city-pin">&#128205;</span> Norfolk</div>
-                <div className="city-pill"><span className="city-pin">&#128205;</span> Chesapeake</div>
-                <div className="city-pill"><span className="city-pin">&#128205;</span> Portsmouth</div>
-                <div className="city-pill"><span className="city-pin">&#128205;</span> Hampton</div>
-                <div className="city-pill"><span className="city-pin">&#128205;</span> Newport News</div>
-                <div className="city-pill"><span className="city-pin">&#128205;</span> Suffolk</div>
-                <div className="city-pill"><span className="city-pin">&#128205;</span> Isle of Wight</div>
+                <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Virginia Beach</div>
+                <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Norfolk</div>
+                <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Chesapeake</div>
+                <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Portsmouth</div>
+                <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Hampton</div>
+                <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Newport News</div>
+                <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Suffolk</div>
+                <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Isle of Wight</div>
               </div>
             </div>
             <div className="area-right reveal reveal-delay-2">
               <div style={{ borderRadius: "16px", overflow: "hidden", border: "2px solid rgba(255,255,255,.15)" }}>
                 <iframe
-                  src="https://maps.google.com/maps?q=Hampton+Roads+Virginia&t=&z=9&ie=UTF8&iwloc=&output=embed"
+                  src="https://maps.google.com/maps?q=Chesapeake,+VA&t=&z=9&ie=UTF8&iwloc=&output=embed"
                   width="100%"
                   height="320"
                   style={{ border: 0, display: "block" }}
@@ -590,7 +486,7 @@ export default function HomePage() {
             </div>
             <div className="cta-band-actions">
               <Link href="tel:7577157829" className="cta-phone-link">
-                <span className="phone-icon-wrap">&#128222;</span>
+                <span className="phone-icon-wrap"><Phone size={20} strokeWidth={2.2} /></span>
                 (757) 715-7829
               </Link>
               <Link href="/contact" className="btn btn-gold">Request Care Now</Link>
@@ -603,7 +499,7 @@ export default function HomePage() {
 
       {/* ── MOBILE STICKY CALL BAR ── */}
       <a href="tel:7577157829" className="mobile-call-bar" aria-label="Call Better Days Home Health">
-        <span className="mobile-call-icon">&#128222;</span>
+        <span className="mobile-call-icon"><Phone size={18} strokeWidth={2.4} /></span>
         Call Us &mdash; (757) 715-7829
       </a>
     </>
