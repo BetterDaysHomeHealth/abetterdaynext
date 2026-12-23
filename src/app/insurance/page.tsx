@@ -125,7 +125,6 @@ export default function InsurancePage() {
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                 <div className="check-item"><span className="check-icon">✓</span><span style={{ fontSize: ".88rem" }}>Long-term care insurance plan includes home care benefit</span></div>
                 <div className="check-item"><span className="check-icon">✓</span><span style={{ fontSize: ".88rem" }}>Commercial plan includes home health aide or personal care benefit</span></div>
-                <div className="check-item"><span className="check-icon">✓</span><span style={{ fontSize: ".88rem" }}>VA Benefits (for qualifying veterans) may cover personal care aide services</span></div>
                 <div className="check-item"><span className="check-icon">✓</span><span style={{ fontSize: ".88rem" }}>Private pay — no eligibility requirement, flexible scheduling available</span></div>
               </div>
               <p style={{ color: "var(--muted)", fontSize: ".82rem", marginTop: "16px", paddingTop: "14px", borderTop: "1px solid var(--border)" }}>No insurance? Private pay options are flexible and transparent. Call us to discuss rates and scheduling.</p>
