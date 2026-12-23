@@ -66,7 +66,7 @@ export default function ContactPage() {
                   <div>
                     <div className="cib-label">Service Area</div>
                     <div className="cib-value">Hampton Roads, Virginia</div>
-                    <div className="cib-sub">Virginia Beach &bull; Norfolk &bull; Chesapeake &bull; Portsmouth &bull; Hampton &bull; Newport News &bull; Suffolk &bull; Isle of Wight</div>
+                    <div className="cib-sub">Virginia Beach &bull; Norfolk &bull; Chesapeake &bull; Portsmouth &bull; Hampton &bull; Newport News &bull; Suffolk</div>
                   </div>
                 </div>
 
@@ -102,7 +102,7 @@ export default function ContactPage() {
                 />
               </div>
               <p style={{ fontSize: ".78rem", color: "var(--muted)", marginTop: "10px", textAlign: "center" }}>
-                Virginia Beach &bull; Norfolk &bull; Chesapeake &bull; Portsmouth &bull; Hampton &bull; Newport News &bull; Suffolk &bull; Isle of Wight
+                Virginia Beach &bull; Norfolk &bull; Chesapeake &bull; Portsmouth &bull; Hampton &bull; Newport News &bull; Suffolk
               </p>
             </div>
 
@@ -126,7 +126,7 @@ export default function ContactPage() {
             <div>
               <div style={{ fontSize: "2rem", marginBottom: "10px" }}><Icon name="map-pin" className="icon-gold" /></div>
               <h4 style={{ color: "var(--white)", fontSize: "1rem", marginBottom: "6px" }}>Hampton Roads & Beyond</h4>
-              <p style={{ color: "rgba(255,255,255,.55)", fontSize: ".86rem" }}>Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, Suffolk, Isle of Wight, and surrounding areas.</p>
+              <p style={{ color: "rgba(255,255,255,.55)", fontSize: ".86rem" }}>Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, and Suffolk.</p>
             </div>
             <div>
               <div style={{ fontSize: "2rem", marginBottom: "10px" }}><Icon name="clock" className="icon-gold" /></div>

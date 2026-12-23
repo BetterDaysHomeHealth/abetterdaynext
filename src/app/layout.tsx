@@ -86,7 +86,6 @@ export default function RootLayout({
                 "Hampton, VA",
                 "Newport News, VA",
                 "Suffolk, VA",
-                "Isle of Wight, VA",
               ],
               openingHoursSpecification: [
                 {

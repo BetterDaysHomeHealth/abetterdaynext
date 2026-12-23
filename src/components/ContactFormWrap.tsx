@@ -74,7 +74,6 @@ export function ContactFormWrap() {
             <option>Hampton</option>
             <option>Newport News</option>
             <option>Suffolk</option>
-            <option>Isle of Wight</option>
             <option>Other</option>
           </select>
         </div>
