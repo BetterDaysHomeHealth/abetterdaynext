@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Icon, type IconName } from "@/components/Icon";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Who We Help | Better Days Home Health | Hampton Roads, VA",
   description:
     "Better Days Home Health provides certified personal care aides for seniors, patients with chronic conditions, dementia, Parkinson's, and anyone who needs daily living support at home in Hampton Roads, VA.",
-};
+  path: "/conditions",
+});
 
 const conditions = [
   {

@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { ContactFormWrap } from "@/components/ContactFormWrap";
 import { Icon } from "@/components/Icon";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact Us | Better Days Home Health | Hampton Roads, VA",
   description:
-    "Contact Better Days Home Health to request home health services, ask about coverage, or speak with our team. Call (757) 715-7829 or submit a request online.",
-};
+    "Contact Better Days Home Health to request personal care services, ask about coverage, or speak with our team. Call (757) 715-7829 or submit a request online.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

@@ -29,6 +29,12 @@ export function ContactFormWrap() {
     <div className="contact-form-wrap reveal reveal-delay-2">
       <h3>Request Care or Send a Message</h3>
 
+      <p className="form-phi-notice">
+        Please do not include sensitive medical details, diagnoses, or Social Security numbers in this form.
+        Share only what we need to respond to your inquiry. For anything sensitive, call us at{" "}
+        <Link href="tel:7577157829">(757) 715-7829</Link>.
+      </p>
+
       <form action="https://formsubmit.co/admin@abetterdayforyou.com" method="POST">
         <input type="hidden" name="_subject" value="Website Inquiry — Better Days Home Health" />
         <input type="hidden" name="_captcha" value="false" />
@@ -102,7 +108,7 @@ export function ContactFormWrap() {
           <textarea
             id="message"
             name="message"
-            placeholder="Please describe your care needs, questions, or how we can help you..."
+            placeholder="Please share how we can help. Do not include diagnoses, medical details, or Social Security numbers."
             required
             style={{ minHeight: "140px" }}
           />

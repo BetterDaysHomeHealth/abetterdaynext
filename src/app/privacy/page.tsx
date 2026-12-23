@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Icon } from "@/components/Icon";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy | Better Days Home Health | Hampton Roads, VA",
   description:
     "Privacy policy for Better Days Home Health. Learn how we collect, use, and protect your personal and health information.",
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
@@ -36,7 +37,7 @@ export default function PrivacyPage() {
 
             <div className="privacy-section">
               <h2>1. Who We Are</h2>
-              <p>Better Days Home Health (&ldquo;Better Days,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is a Virginia Department of Health-licensed home health agency serving Hampton Roads, Virginia. We provide skilled nursing, physical therapy, occupational therapy, and personal care aide services in patients&rsquo; homes.</p>
+              <p>Better Days Home Health (&ldquo;Better Days,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is a Virginia Department of Health-licensed home care agency serving Hampton Roads, Virginia. We provide non-skilled personal care in patients&rsquo; homes, including personal care aide (PCA), certified nursing assistant (CNA), and home health aide (HHA) support, meal preparation, companionship, respite care, light housekeeping, and medication reminders.</p>
               <p>This Privacy Policy explains how we collect, use, share, and protect information when you visit our website at <strong>www.abetterdayforyou.com</strong>, submit an inquiry, or otherwise interact with us online.</p>
             </div>
 
@@ -51,7 +52,7 @@ export default function PrivacyPage() {
                 <li>The reason for your inquiry (e.g., requesting services, insurance question, referral)</li>
                 <li>Any details you choose to include in a message</li>
               </ul>
-              <p>We do not collect Social Security numbers, medical record numbers, or detailed protected health information (PHI) through our website contact form. Detailed health information is collected separately through our clinical intake process under HIPAA-compliant procedures.</p>
+              <p>We do not collect Social Security numbers, medical record numbers, or detailed protected health information (PHI) through our website contact form. Detailed health information is collected separately through our intake process under HIPAA-compliant procedures.</p>
 
               <h3>Information Collected Automatically</h3>
               <p>When you visit our website, we may automatically collect basic technical data including your browser type, device type, pages visited, and referring URL. This data is used to improve website performance and is not linked to your identity.</p>
@@ -63,7 +64,7 @@ export default function PrivacyPage() {
               <ul>
                 <li>Respond to your inquiry or service request</li>
                 <li>Verify insurance benefits on your behalf</li>
-                <li>Schedule an intake call or clinical assessment</li>
+                <li>Schedule an intake call</li>
                 <li>Coordinate care with your physician or referring provider</li>
                 <li>Send follow-up communications related to your inquiry</li>
                 <li>Comply with applicable state and federal regulations</li>

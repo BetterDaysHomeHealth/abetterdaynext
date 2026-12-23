@@ -1759,6 +1759,22 @@ footer {
   margin-bottom: 28px;
 }
 
+.form-phi-notice {
+  background: var(--cream-dark);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: -8px 0 22px;
+  font-size: .86rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.form-phi-notice a {
+  color: var(--teal);
+  font-weight: 700;
+}
+
 @media (max-width: 960px) {
   .contact-page-wrap { grid-template-columns: 1fr; }
 }
@@ -2010,6 +2026,7 @@ footer {
 
 .apply-form-wrap h3 { font-size: 1.3rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
 .apply-form-wrap > p { font-size: .9rem; color: var(--muted); margin-bottom: 28px; }
+.apply-form-wrap > p.form-phi-notice { margin: 0 0 22px; }
 
 @media (max-width: 640px) {
   .apply-form-wrap { padding: 28px 20px; }
