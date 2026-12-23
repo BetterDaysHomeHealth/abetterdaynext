@@ -131,23 +131,9 @@ export default function CareersPage() {
               </div>
               <span className="open-role-badge">Hiring Now</span>
             </div>
-            <p style={{ marginBottom: "20px" }}>
+            <p style={{ marginBottom: "16px" }}>
               Build and maintain referral relationships with hospital discharge planners, social workers, skilled nursing facilities, assisted living facilities, and physician offices across Hampton Roads &mdash; including Sentara and Bon Secours systems. This is a commission-based role built for someone with healthcare connections who wants to grow a territory on their own terms — no office hours, no micromanagement.
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "12px", marginBottom: "16px" }}>
-              {[
-                { label: "$500/mo", sub: "ramp stipend — first 90 days" },
-                { label: "$200", sub: "per admitted case" },
-                { label: "$100", sub: "bonus at 90 days active" },
-                { label: "$50/mo", sub: "per case beyond 90 days" },
-                { label: "$600/mo", sub: "retainer at 5+ admits/month" },
-              ].map((item) => (
-                <div key={item.label} style={{ background: "var(--cream-dark)", borderRadius: "10px", padding: "14px 16px", textAlign: "center" }}>
-                  <p style={{ fontSize: "1.4rem", fontWeight: 700, color: "var(--navy)", lineHeight: 1 }}>{item.label}</p>
-                  <p style={{ fontSize: "0.78rem", color: "var(--muted)", marginTop: "4px" }}>{item.sub}</p>
-                </div>
-              ))}
-            </div>
             <p style={{ fontSize: "0.85rem", color: "var(--muted)" }}>
               Ideal background: home health, social work, discharge planning, or medical sales. Existing Hampton Roads healthcare relationships preferred but not required. Reliable transportation required.
             </p>

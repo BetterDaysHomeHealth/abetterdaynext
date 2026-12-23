@@ -27,10 +27,6 @@ const faqs = [
     q: "Does Sentara cover personal care aide services?",
     a: "Better Days Home Health is an in-network provider with Sentara Health Plans. Coverage for personal care aide services varies by plan type. Call us at (757) 715-7829 and we will verify your specific Sentara plan benefits before any commitment is made. There is no cost or obligation for the benefits check.",
   },
-  {
-    q: "Can veterans use VA benefits to pay for personal care?",
-    a: "Yes, in many cases. The VA offers programs such as the Program of Comprehensive Assistance for Family Caregivers (PCAFC) and Aid & Attendance that can help cover personal care aide costs for qualifying veterans. Call us and we can help you understand which VA programs may apply to your situation.",
-  },
 ];
 
 export function InsuranceFAQ() {
