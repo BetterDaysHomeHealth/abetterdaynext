@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { InsuranceFAQ } from "@/components/InsuranceFAQ";
 import { Icon } from "@/components/Icon";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Insurance & Coverage | Better Days Home Health | Hampton Roads, VA",
   description:
     "Better Days Home Health accepts Medicaid, Sentara, commercial insurance, and private pay for personal care services. Learn about your coverage options in Hampton Roads, Virginia.",
-};
+  path: "/insurance",
+});
 
 export default function InsurancePage() {
   return (
@@ -21,7 +22,7 @@ export default function InsurancePage() {
         <div className="container page-hero-content">
           <span className="page-hero-badge"><Icon name="clipboard" /> &nbsp; Medicaid &bull; Sentara &bull; Commercial &bull; Private Pay</span>
           <h1>Insurance &amp; Coverage</h1>
-          <p>We accept Medicaid, Sentara, and most commercial plans. Quality personal home care should be accessible to every family in Hampton Roads.</p>
+          <p>We accept Medicaid, Sentara, most commercial plans, and private pay. Quality personal home care should be accessible to every family in Hampton Roads.</p>
         </div>
       </section>
 
@@ -124,7 +125,6 @@ export default function InsurancePage() {
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                 <div className="check-item"><span className="check-icon">✓</span><span style={{ fontSize: ".88rem" }}>Long-term care insurance plan includes home care benefit</span></div>
                 <div className="check-item"><span className="check-icon">✓</span><span style={{ fontSize: ".88rem" }}>Commercial plan includes home health aide or personal care benefit</span></div>
-                <div className="check-item"><span className="check-icon">✓</span><span style={{ fontSize: ".88rem" }}>VA Benefits (for qualifying veterans) may cover personal care aide services</span></div>
                 <div className="check-item"><span className="check-icon">✓</span><span style={{ fontSize: ".88rem" }}>Private pay — no eligibility requirement, flexible scheduling available</span></div>
               </div>
               <p style={{ color: "var(--muted)", fontSize: ".82rem", marginTop: "16px", paddingTop: "14px", borderTop: "1px solid var(--border)" }}>No insurance? Private pay options are flexible and transparent. Call us to discuss rates and scheduling.</p>

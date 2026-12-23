@@ -17,8 +17,33 @@ export function ScrollReveal() {
       },
       { threshold: 0.1 }
     );
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+
+    const observeReveals = (root: ParentNode = document) => {
+      root.querySelectorAll(".reveal:not(.visible)").forEach((el) => observer.observe(el));
+    };
+
+    observeReveals();
+
+    // Forms wrapped in Suspense hydrate after the first pass, so keep watching
+    // for newly inserted .reveal nodes (for example the contact form).
+    const mutationObserver = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        mutation.addedNodes.forEach((node) => {
+          if (!(node instanceof HTMLElement)) return;
+          if (node.classList.contains("reveal") && !node.classList.contains("visible")) {
+            observer.observe(node);
+          }
+          observeReveals(node);
+        });
+      }
+    });
+
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      mutationObserver.disconnect();
+    };
   }, [pathname]);
 
   return null;

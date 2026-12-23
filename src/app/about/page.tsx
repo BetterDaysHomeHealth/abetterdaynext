@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Icon, type IconName } from "@/components/Icon";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About Us | Better Days Home Health | Hampton Roads, VA",
   description:
     "Learn about Better Days Home Health — a VDH-licensed personal care agency serving Hampton Roads, Virginia with certified aides and compassionate in-home support.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

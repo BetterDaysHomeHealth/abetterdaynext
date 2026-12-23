@@ -247,7 +247,7 @@ export default function HomePage() {
             <div className="why-card reveal reveal-delay-2">
               <div className="why-icon"><MapPin size={24} strokeWidth={1.8} /></div>
               <h4>Rooted in Hampton Roads</h4>
-              <p>Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, Suffolk, and Isle of Wight &mdash; we come to you wherever you call home.</p>
+              <p>Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, and Suffolk &mdash; we come to you wherever you call home.</p>
             </div>
             <div className="why-card reveal reveal-delay-3">
               <div className="why-icon"><HandHeart size={24} strokeWidth={1.8} /></div>
@@ -486,7 +486,6 @@ export default function HomePage() {
                 <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Hampton</div>
                 <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Newport News</div>
                 <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Suffolk</div>
-                <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Isle of Wight</div>
               </div>
             </div>
             <div className="area-right reveal reveal-delay-2">

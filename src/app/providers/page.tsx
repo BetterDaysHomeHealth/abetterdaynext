@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Icon } from "@/components/Icon";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "For Referring Providers | Better Days Home Health | Hampton Roads, VA",
   description:
     "Refer a patient to Better Days Home Health for personal care services. Fast intake, same-day insurance verification, and care that typically begins within 48 hours. Call (757) 715-7829.",
-};
+  path: "/providers",
+});
 
 const diagnoses = [
   "Dementia & Alzheimer's", "Parkinson's Disease", "Multiple Sclerosis",

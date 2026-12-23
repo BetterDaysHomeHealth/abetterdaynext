@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { CareerFormWrap } from "@/components/CareerFormWrap";
 import { Icon, type IconName } from "@/components/Icon";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Careers | Better Days Home Health | Hampton Roads, VA",
   description:
     "Join the Better Days Home Health team. We are hiring PCAs, CNAs, HHAs, and a Community Liaison in Hampton Roads, Virginia. Apply today.",
-};
+  path: "/careers",
+});
 
 export default function CareersPage() {
   return (
@@ -52,12 +53,12 @@ export default function CareersPage() {
             <div className="perk-card reveal reveal-delay-1">
               <div className="perk-icon"><Icon name="graduation-cap" /></div>
               <h4>CEU &amp; License Support</h4>
-              <p>We support continuing education and can assist with CEU resources to help licensed clinicians maintain their credentials and grow professionally.</p>
+              <p>We support continuing education and can assist with CEU resources to help certified aides maintain their credentials and grow professionally.</p>
             </div>
             <div className="perk-card reveal reveal-delay-2">
               <div className="perk-icon"><Icon name="hand-heart" /></div>
               <h4>Meaningful, Patient-Centered Work</h4>
-              <p>In home health, you are often the most consistent clinical presence in a patient&apos;s recovery. The relationships you build and the impact you have are profoundly meaningful.</p>
+              <p>In home care, you are often a consistent, trusted presence in a patient&apos;s daily life. The relationships you build and the impact you have are profoundly meaningful.</p>
             </div>
             <div className="perk-card reveal reveal-delay-3">
               <div className="perk-icon"><Icon name="trending-up" /></div>
@@ -130,23 +131,9 @@ export default function CareersPage() {
               </div>
               <span className="open-role-badge">Hiring Now</span>
             </div>
-            <p style={{ marginBottom: "20px" }}>
+            <p style={{ marginBottom: "16px" }}>
               Build and maintain referral relationships with hospital discharge planners, social workers, skilled nursing facilities, assisted living facilities, and physician offices across Hampton Roads &mdash; including Sentara and Bon Secours systems. This is a commission-based role built for someone with healthcare connections who wants to grow a territory on their own terms — no office hours, no micromanagement.
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "12px", marginBottom: "16px" }}>
-              {[
-                { label: "$500/mo", sub: "ramp stipend — first 90 days" },
-                { label: "$200", sub: "per admitted case" },
-                { label: "$100", sub: "bonus at 90 days active" },
-                { label: "$50/mo", sub: "per case beyond 90 days" },
-                { label: "$600/mo", sub: "retainer at 5+ admits/month" },
-              ].map((item) => (
-                <div key={item.label} style={{ background: "var(--cream-dark)", borderRadius: "10px", padding: "14px 16px", textAlign: "center" }}>
-                  <p style={{ fontSize: "1.4rem", fontWeight: 700, color: "var(--navy)", lineHeight: 1 }}>{item.label}</p>
-                  <p style={{ fontSize: "0.78rem", color: "var(--muted)", marginTop: "4px" }}>{item.sub}</p>
-                </div>
-              ))}
-            </div>
             <p style={{ fontSize: "0.85rem", color: "var(--muted)" }}>
               Ideal background: home health, social work, discharge planning, or medical sales. Existing Hampton Roads healthcare relationships preferred but not required. Reliable transportation required.
             </p>

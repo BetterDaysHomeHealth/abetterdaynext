@@ -36,6 +36,10 @@ export function CareerFormWrap() {
         .
       </p>
 
+      <p className="form-phi-notice">
+        Please do not include Social Security numbers, diagnoses, or other sensitive medical details in this application.
+      </p>
+
       <form action="https://formsubmit.co/admin@abetterdayforyou.com" method="POST">
         <input type="hidden" name="_subject" value="Job Application — Better Days Home Health" />
         <input type="hidden" name="_captcha" value="false" />
@@ -77,7 +81,7 @@ export function CareerFormWrap() {
 
         <div className="form-group">
           <label htmlFor="appLicense">License or Certification Number (if applicable)</label>
-          <input type="text" id="appLicense" name="licenseNumber" placeholder="VA RN License #..." />
+          <input type="text" id="appLicense" name="licenseNumber" placeholder="VA CNA certificate #..." />
         </div>
 
         <div className="form-group">

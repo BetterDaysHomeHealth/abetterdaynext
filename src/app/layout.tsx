@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/metadata";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -15,19 +16,33 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700", "800"],
 });
 
+const siteTitle =
+  "Better Days Home Health | Personal Care & Non-Skilled Home Care | Hampton Roads, VA";
+const siteDescription =
+  "Better Days Home Health provides VDH-licensed non-skilled personal care throughout Hampton Roads, Virginia — PCA, CNA, and HHA support, meal preparation, companionship, respite care, light housekeeping, and medication reminders. Medicaid, Sentara, and private pay accepted. Call (757) 715-7829.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://abetterdayforyou.com"),
-  title: "Better Days Home Health | Skilled & Non-Skilled Home Care | Hampton Roads, VA",
-  description:
-    "Better Days Home Health provides VDH-licensed skilled nursing and personal care throughout Hampton Roads, Virginia. Medicaid, Sentara, and private pay accepted. Call (757) 715-7829.",
+  metadataBase: new URL(SITE_URL),
+  title: siteTitle,
+  description: siteDescription,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
-    siteName: "Better Days Home Health",
-    title: "Better Days Home Health | Skilled & Non-Skilled Home Care | Hampton Roads, VA",
+    siteName: SITE_NAME,
+    title: siteTitle,
     description:
-      "VDH-licensed home health agency delivering skilled nursing, therapy, and personal care to families across Hampton Roads — with the warmth and dignity every patient deserves.",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Better Days Home Health — Care That Brings Better Days" }],
-    url: "https://abetterdayforyou.com/",
+      "VDH-licensed home care agency delivering compassionate non-skilled personal care to families across Hampton Roads — with the warmth and dignity every patient deserves.",
+    images: [OG_IMAGE],
+    url: `${SITE_URL}/`,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description:
+      "VDH-licensed home care agency delivering compassionate non-skilled personal care to families across Hampton Roads — with the warmth and dignity every patient deserves.",
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -49,17 +64,17 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": ["MedicalOrganization", "LocalBusiness"],
-              name: "Better Days Home Health",
-              url: "https://abetterdayforyou.com",
-              logo: "https://abetterdayforyou.com/logo.jpg",
-              image: "https://abetterdayforyou.com/og-image.jpg",
+              name: SITE_NAME,
+              url: SITE_URL,
+              logo: `${SITE_URL}/logo.jpg`,
+              image: `${SITE_URL}/og-image.jpg`,
               description:
-                "VDH-licensed home health agency delivering skilled nursing, therapy, and personal care to families across Hampton Roads, Virginia.",
+                "VDH-licensed home care agency delivering non-skilled personal care — PCA, CNA, and HHA support, meal preparation, companionship, respite care, light housekeeping, and medication reminders — to families across Hampton Roads, Virginia.",
               telephone: "+17577157829",
               email: "admin@abetterdayforyou.com",
               address: {
                 "@type": "PostalAddress",
-                addressLocality: "Virginia Beach",
+                addressLocality: "Suffolk",
                 addressRegion: "VA",
                 addressCountry: "US",
               },
@@ -71,7 +86,6 @@ export default function RootLayout({
                 "Hampton, VA",
                 "Newport News, VA",
                 "Suffolk, VA",
-                "Isle of Wight, VA",
               ],
               openingHoursSpecification: [
                 {
@@ -82,7 +96,10 @@ export default function RootLayout({
                 },
               ],
               medicalSpecialty: "HomeHealthCare",
-              sameAs: [],
+              sameAs: [
+                "https://www.facebook.com/profile.php?id=61574818520236",
+                "https://www.instagram.com/betterdayshomehealth/",
+              ],
             }),
           }}
         />
