@@ -1,30 +1,7 @@
-"use client";
-
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { SERVICE_AREA_NAMES } from "@/lib/site";
 
 export function ContactFormWrap() {
-  const searchParams = useSearchParams();
-  const sent = searchParams.get("sent") === "true";
-
-  if (sent) {
-    return (
-      <div className="contact-form-wrap reveal reveal-delay-2" style={{ textAlign: "center", padding: "48px 24px" }}>
-        <div style={{ fontSize: "3rem", marginBottom: "16px" }}>✓</div>
-        <h3 style={{ color: "var(--navy)", marginBottom: "10px" }}>Message Sent!</h3>
-        <p style={{ color: "var(--muted)" }}>
-          Thank you for reaching out. Our team will respond within one business day.
-          <br />
-          For urgent needs, call us at{" "}
-          <Link href="tel:7577157829" style={{ color: "var(--teal)", fontWeight: 700 }}>
-            (757) 715-7829
-          </Link>
-          .
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div className="contact-form-wrap reveal reveal-delay-2">
       <h3>Request Care or Send a Message</h3>
@@ -39,7 +16,7 @@ export function ContactFormWrap() {
         <input type="hidden" name="_subject" value="Website Inquiry — Better Days Home Health" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_next" value="https://www.abetterdayforyou.com/contact?sent=true" />
+        <input type="hidden" name="_next" value="https://abetterdayforyou.com/contact?sent=true" />
 
         <div className="form-row">
           <div className="form-group">
@@ -67,13 +44,9 @@ export function ContactFormWrap() {
           <label htmlFor="city">City / Location</label>
           <select id="city" name="city">
             <option value="">Select your city...</option>
-            <option>Virginia Beach</option>
-            <option>Norfolk</option>
-            <option>Chesapeake</option>
-            <option>Portsmouth</option>
-            <option>Hampton</option>
-            <option>Newport News</option>
-            <option>Suffolk</option>
+            {SERVICE_AREA_NAMES.map((city) => (
+              <option key={city}>{city}</option>
+            ))}
             <option>Other</option>
           </select>
         </div>
@@ -94,10 +67,10 @@ export function ContactFormWrap() {
           <label htmlFor="insurance">Insurance / Payment Type</label>
           <select id="insurance" name="insurance">
             <option value="">Select insurance type...</option>
+            <option>Private Pay / Self-Pay</option>
             <option>Medicaid</option>
             <option>Sentara Health Plans</option>
             <option>Commercial Insurance</option>
-            <option>Private Pay / Self-Pay</option>
             <option>Not Sure</option>
           </select>
         </div>
@@ -131,6 +104,24 @@ export function ContactFormWrap() {
           </Link>
         </p>
       </form>
+    </div>
+  );
+}
+
+export function ContactFormSuccess() {
+  return (
+    <div className="contact-form-wrap" style={{ textAlign: "center", padding: "48px 24px" }}>
+      <div style={{ fontSize: "3rem", marginBottom: "16px" }}>✓</div>
+      <h3 style={{ color: "var(--navy)", marginBottom: "10px" }}>Message Sent!</h3>
+      <p style={{ color: "var(--muted)" }}>
+        Thank you for reaching out. Our team will respond within one business day.
+        <br />
+        For urgent needs, call us at{" "}
+        <Link href="tel:7577157829" style={{ color: "var(--teal)", fontWeight: 700 }}>
+          (757) 715-7829
+        </Link>
+        .
+      </p>
     </div>
   );
 }

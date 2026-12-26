@@ -6,6 +6,16 @@ import {
   Activity, BadgeCheck, Brain, Check, ClipboardList, CreditCard, HandHeart, HeartPulse,
   Hospital, House, Landmark, MapPin, Phone, ShieldCheck, ShieldPlus, Smile, Users, Utensils, Wallet,
 } from "lucide-react";
+import { pageMetadata } from "@/lib/metadata";
+import { SERVICE_AREAS, serviceAreaPath } from "@/lib/service-areas";
+import { SERVICE_AREA_LIST } from "@/lib/site";
+
+export const metadata = pageMetadata({
+  title: "Non-Skilled Personal Care in Hampton Roads | Better Days",
+  description:
+    "VDH-licensed non-skilled personal care across Hampton Roads, VA. Private pay is welcome, with Medicaid and Sentara also accepted. Call (757) 715-7829.",
+  path: "/",
+});
 
 export default function HomePage() {
   return (
@@ -52,7 +62,7 @@ export default function HomePage() {
               </div>
               <div className="hero-trust-item">
                 <span className="hero-trust-check"><Check size={12} strokeWidth={3} /></span>
-                Medicaid, Sentara &amp; Private Pay
+                Private Pay, Medicaid &amp; Sentara
               </div>
               <div className="hero-trust-item">
                 <span className="hero-trust-check"><Check size={12} strokeWidth={3} /></span>
@@ -88,8 +98,8 @@ export default function HomePage() {
               <div className="hero-card">
                 <div className="hero-card-icon"><MapPin size={22} strokeWidth={1.9} /></div>
                 <div>
-                  <h4>Hampton Roads &amp; Beyond</h4>
-                  <p>Proudly serving Hampton Roads and surrounding areas</p>
+                  <h4>Eight Named Communities</h4>
+                  <p>Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, Suffolk, and Carrollton</p>
                 </div>
               </div>
               <div className="hero-pay">
@@ -247,7 +257,7 @@ export default function HomePage() {
             <div className="why-card reveal reveal-delay-2">
               <div className="why-icon"><MapPin size={24} strokeWidth={1.8} /></div>
               <h4>Rooted in Hampton Roads</h4>
-              <p>Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, and Suffolk &mdash; we come to you wherever you call home.</p>
+              <p>{SERVICE_AREA_LIST} &mdash; we come to you wherever you call home.</p>
             </div>
             <div className="why-card reveal reveal-delay-3">
               <div className="why-icon"><HandHeart size={24} strokeWidth={1.8} /></div>
@@ -441,24 +451,24 @@ export default function HomePage() {
 
           <div className="ins-strip-cards">
             <div className="ins-strip-card reveal reveal-delay-1">
+              <div className="ins-strip-icon"><Wallet size={26} strokeWidth={1.8} /></div>
+              <h4>Private Pay</h4>
+              <p>Flexible private pay arrangements</p>
+            </div>
+            <div className="ins-strip-card reveal reveal-delay-2">
               <div className="ins-strip-icon"><Landmark size={26} strokeWidth={1.8} /></div>
               <h4>Medicaid</h4>
               <p>Virginia Medicaid accepted</p>
             </div>
-            <div className="ins-strip-card reveal reveal-delay-2">
+            <div className="ins-strip-card reveal reveal-delay-3">
               <div className="ins-strip-icon"><ShieldPlus size={26} strokeWidth={1.8} /></div>
               <h4>Sentara Health</h4>
               <p>In-network Sentara provider</p>
             </div>
-            <div className="ins-strip-card reveal reveal-delay-3">
+            <div className="ins-strip-card reveal reveal-delay-4">
               <div className="ins-strip-icon"><CreditCard size={26} strokeWidth={1.8} /></div>
               <h4>Commercial Plans</h4>
               <p>Most major insurance plans</p>
-            </div>
-            <div className="ins-strip-card reveal reveal-delay-4">
-              <div className="ins-strip-icon"><Wallet size={26} strokeWidth={1.8} /></div>
-              <h4>Private Pay</h4>
-              <p>Flexible private pay arrangements</p>
             </div>
           </div>
 
@@ -477,16 +487,19 @@ export default function HomePage() {
               <h2 className="display" style={{ fontSize: "clamp(1.9rem,3.5vw,2.6rem)", marginBottom: "18px" }}>
                 We Come to You
               </h2>
-              <p>Better Days Home Health proudly serves families throughout the greater Hampton Roads region of Virginia.</p>
+              <p>Better Days Home Health provides non-skilled personal care in {SERVICE_AREA_LIST}.</p>
               <div className="city-grid">
-                <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Virginia Beach</div>
-                <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Norfolk</div>
-                <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Chesapeake</div>
-                <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Portsmouth</div>
-                <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Hampton</div>
-                <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Newport News</div>
-                <div className="city-pill"><span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> Suffolk</div>
+                {SERVICE_AREAS.map((area) => (
+                  <Link key={area.slug} href={serviceAreaPath(area.slug)} className="city-pill">
+                    <span className="city-pin"><MapPin size={15} strokeWidth={2.2} /></span> {area.name}
+                  </Link>
+                ))}
               </div>
+              <p style={{ marginTop: "18px" }}>
+                <Link href="/service-areas" style={{ color: "var(--gold)", fontWeight: 700 }}>
+                  View all service areas &rarr;
+                </Link>
+              </p>
             </div>
             <div className="area-right reveal reveal-delay-2">
               <div style={{ borderRadius: "16px", overflow: "hidden", border: "2px solid rgba(255,255,255,.15)" }}>
