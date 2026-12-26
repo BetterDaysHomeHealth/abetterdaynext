@@ -1,11 +1,21 @@
 import Link from "next/link";
+import { CareerFormEnhancer } from "@/components/CareerFormEnhancer";
+import {
+  CAREER_CERTIFICATIONS,
+  CAREER_CITIES,
+  CAREER_SCHEDULE_TYPES,
+  CAREER_SHIFTS,
+  CAREERS_APPLY_NEXT_URL,
+  FORMSUBMIT_CAREERS_ACTION,
+} from "@/lib/careers";
 
-export function CareerFormWrap() {
+export function CareerFormWrap({ source = "direct" }: { source?: string }) {
   return (
     <div className="apply-form-wrap">
-      <h3>Apply Now</h3>
+      <h3>Apply in 2 Minutes</h3>
       <p>
-        Fill out the form below and we will be in touch within a few business days. Or call us directly at{" "}
+        Tell us how to reach you and when you can work. We will be in touch within a few business days.
+        Prefer to talk? Call{" "}
         <Link href="tel:7577157829" style={{ color: "var(--teal)", fontWeight: 700 }}>
           (757) 715-7829
         </Link>
@@ -16,93 +26,165 @@ export function CareerFormWrap() {
         Please do not include Social Security numbers, diagnoses, or other sensitive medical details in this application.
       </p>
 
-      <form action="https://formsubmit.co/admin@abetterdayforyou.com" method="POST">
-        <input type="hidden" name="_subject" value="Job Application — Better Days Home Health" />
+      <form
+        id="career-apply-form"
+        action={FORMSUBMIT_CAREERS_ACTION}
+        method="POST"
+        encType="multipart/form-data"
+      >
+        <input type="hidden" name="_subject" value="Caregiver Application — Better Days Home Health" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_next" value="https://abetterdayforyou.com/careers?applied=true" />
+        <input type="hidden" name="_next" value={CAREERS_APPLY_NEXT_URL} />
+        <input type="hidden" name="source" value={source} />
+        <input type="text" name="_honey" className="hp-field" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
-        <div className="form-row">
-          <div className="form-group">
-            <label htmlFor="appFirstName">First Name *</label>
-            <input type="text" id="appFirstName" name="firstName" placeholder="Jane" required />
-          </div>
-          <div className="form-group">
-            <label htmlFor="appLastName">Last Name *</label>
-            <input type="text" id="appLastName" name="lastName" placeholder="Smith" required />
-          </div>
+        <div className="form-group">
+          <label htmlFor="appFullName">Full Name *</label>
+          <input
+            type="text"
+            id="appFullName"
+            name="fullName"
+            placeholder="Jane Smith"
+            autoComplete="name"
+            required
+          />
         </div>
 
         <div className="form-row">
           <div className="form-group">
             <label htmlFor="appPhone">Phone Number *</label>
-            <input type="tel" id="appPhone" name="phone" placeholder="(757) 555-0000" required />
+            <input
+              type="tel"
+              id="appPhone"
+              name="phone"
+              placeholder="(757) 555-0000"
+              autoComplete="tel"
+              required
+            />
           </div>
           <div className="form-group">
             <label htmlFor="appEmail">Email Address *</label>
-            <input type="email" id="appEmail" name="email" placeholder="jane@example.com" required />
+            <input
+              type="email"
+              id="appEmail"
+              name="email"
+              placeholder="jane@example.com"
+              autoComplete="email"
+              required
+            />
           </div>
         </div>
 
         <div className="form-group">
-          <label htmlFor="appRole">Role Applying For *</label>
-          <select id="appRole" name="role" required>
-            <option value="">Select a role...</option>
-            <option>Personal Care Aide (PCA)</option>
-            <option>Certified Nursing Assistant (CNA)</option>
-            <option>Home Health Aide (HHA)</option>
-            <option>Community Liaison</option>
+          <label htmlFor="appCity">City *</label>
+          <select id="appCity" name="city" required defaultValue="">
+            <option value="">Select your city...</option>
+            {CAREER_CITIES.map((city) => (
+              <option key={city} value={city}>
+                {city}
+              </option>
+            ))}
           </select>
         </div>
 
-        <div className="form-group">
-          <label htmlFor="appLicense">License or Certification Number (if applicable)</label>
-          <input type="text" id="appLicense" name="licenseNumber" placeholder="VA CNA certificate #..." />
-        </div>
+        <fieldset className="form-fieldset">
+          <legend>Certifications</legend>
+          <p className="form-hint">Select all that apply.</p>
+          <div className="pill-group">
+            {CAREER_CERTIFICATIONS.map((cert) => (
+              <label key={cert} className="pill-option">
+                <input type="checkbox" name="certifications" value={cert} />
+                <span>{cert}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className="form-fieldset">
+          <legend>Shifts Available</legend>
+          <p className="form-hint">Select all that apply.</p>
+          <div className="pill-group">
+            {CAREER_SHIFTS.map((shift) => (
+              <label key={shift} className="pill-option">
+                <input type="checkbox" name="shifts" value={shift} />
+                <span>{shift}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className="form-fieldset">
+          <legend>Schedule Type</legend>
+          <p className="form-hint">Select all that apply.</p>
+          <div className="pill-group">
+            {CAREER_SCHEDULE_TYPES.map((type) => (
+              <label key={type} className="pill-option">
+                <input type="checkbox" name="scheduleTypes" value={type} />
+                <span>{type}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className="form-fieldset">
+          <legend>Reliable Transportation *</legend>
+          <div className="segmented-group" role="radiogroup" aria-required="true">
+            <label className="segmented-option">
+              <input type="radio" name="reliableTransportation" value="Yes" required />
+              <span>Yes</span>
+            </label>
+            <label className="segmented-option">
+              <input type="radio" name="reliableTransportation" value="No" required />
+              <span>No</span>
+            </label>
+          </div>
+        </fieldset>
 
         <div className="form-group">
-          <label htmlFor="appAvailability">Availability</label>
-          <select id="appAvailability" name="availability">
-            <option value="">Select availability...</option>
-            <option>Full-Time</option>
-            <option>Part-Time</option>
-            <option>PRN / Per Diem</option>
-            <option>Open to Any</option>
-          </select>
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="appMessage">Tell Us a Little About Yourself</label>
+          <label htmlFor="appExperience">Brief Caregiving Experience</label>
           <textarea
-            id="appMessage"
-            name="message"
-            placeholder="Years of experience, why you are interested in home health, any questions for us..."
-            style={{ minHeight: "110px" }}
+            id="appExperience"
+            name="experience"
+            placeholder="A few sentences about the care work you have done, or the clients and families you hope to support. No resume needed if you fill this in."
           />
         </div>
 
-        <div className="form-group" style={{ marginBottom: "24px" }}>
-          <label style={{ display: "flex", alignItems: "flex-start", gap: "10px", cursor: "pointer", textTransform: "none", fontSize: ".88rem", letterSpacing: 0, fontWeight: 500, color: "var(--muted)" }}>
-            <input type="checkbox" name="consent" required style={{ width: "auto", marginTop: "3px", flexShrink: 0 }} />
-            I consent to being contacted by Better Days Home Health regarding my application. *
+        <div className="form-group">
+          <label htmlFor="appResume">Resume Upload (optional)</label>
+          <p className="form-hint">PDF, DOC, or DOCX up to 5 MB. You can skip this and use the experience box instead.</p>
+          <input
+            type="file"
+            id="appResume"
+            name="resume"
+            accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          />
+          <p id="resume-error" className="form-error" hidden />
+        </div>
+
+        <div className="form-group consent-group">
+          <label className="consent-label">
+            <input type="checkbox" name="consent" value="yes" required />
+            I consent to being contacted by Better Days Home Health regarding my application.&nbsp;*
           </label>
         </div>
 
-        <button type="submit" className="btn btn-primary" style={{ width: "100%", justifyContent: "center", fontSize: "1rem", padding: "15px" }}>
+        <button type="submit" className="btn btn-primary apply-submit">
           Submit Application
         </button>
       </form>
+      <CareerFormEnhancer />
     </div>
   );
 }
 
 export function CareerFormSuccess() {
   return (
-    <div className="apply-form-wrap" style={{ textAlign: "center", padding: "48px 24px" }}>
-      <div style={{ fontSize: "3rem", marginBottom: "16px" }}>✓</div>
-      <h3 style={{ color: "var(--navy)", marginBottom: "10px" }}>Application Received!</h3>
-      <p style={{ color: "var(--muted)" }}>
-        Thank you for your interest in joining our team. We will be in touch within a few business days.
+    <div className="apply-form-wrap apply-form-success">
+      <div className="apply-success-mark" aria-hidden="true">✓</div>
+      <h3>Application Received!</h3>
+      <p>
+        Thank you for applying. We will be in touch within a few business days.
         <br />
         Questions? Call us at{" "}
         <Link href="tel:7577157829" style={{ color: "var(--teal)", fontWeight: 700 }}>

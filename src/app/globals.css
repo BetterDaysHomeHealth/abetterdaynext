@@ -2379,3 +2379,213 @@ a.city-pill { text-decoration: none; }
 }
 .phone-icon-wrap .bd-icon, .mobile-call-icon .bd-icon { font-size: 1.1rem; }
 .hhh-sp-num .bd-icon { font-size: 1.3rem; }
+
+/* ── CAREGIVER INTAKE FUNNEL ──────────────────────────────── */
+.careers-hero { padding: 128px 0 48px; }
+.careers-hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.careers-apply-section { padding-top: 48px; }
+.careers-apply-intro {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 28px;
+}
+.careers-apply-intro p { color: var(--muted); margin: 8px 0 0; }
+.careers-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+.careers-comp-icon { font-size: 1.8rem; margin-bottom: 8px; }
+.careers-comp-grid h4 { color: var(--white); font-size: .95rem; margin-bottom: 5px; }
+.careers-comp-grid p { color: rgba(255,255,255,.55); font-size: .82rem; }
+.careers-apply-again { text-align: center; margin-top: 36px; }
+
+.apply-form-wrap {
+  max-width: 720px;
+  position: relative;
+}
+.apply-form-wrap .form-group input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.apply-form-wrap .form-group select,
+.apply-form-wrap .form-group textarea {
+  min-height: 52px;
+  font-size: 16px;
+  padding: 14px 16px;
+}
+.apply-form-wrap .form-group textarea { min-height: 120px; }
+.apply-form-wrap .form-group input[type="file"] {
+  padding: 12px;
+  background: var(--white);
+}
+
+.form-fieldset {
+  border: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  min-width: 0;
+}
+.form-fieldset legend {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 6px;
+  padding: 0;
+}
+.form-hint {
+  font-size: .84rem;
+  color: var(--muted);
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+.form-error {
+  color: var(--teal);
+  font-size: .84rem;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pill-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--navy);
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+.pill-option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.pill-option:has(input:checked) {
+  background: var(--teal-light);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.pill-option:has(input:focus-visible) {
+  box-shadow: 0 0 0 3px rgba(180,87,74,.18);
+}
+
+.segmented-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.segmented-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+.segmented-option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.segmented-option:has(input:checked) {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--white);
+}
+.segmented-option:has(input:focus-visible) {
+  box-shadow: 0 0 0 3px rgba(180,87,74,.18);
+}
+
+.consent-group { margin-bottom: 24px; }
+.form-group .consent-label,
+.consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.apply-form-wrap .consent-label input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--teal);
+  padding: 0;
+}
+
+.apply-submit {
+  width: 100%;
+  justify-content: center;
+  font-size: 1.05rem;
+  padding: 16px;
+  min-height: 54px;
+}
+
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.apply-form-success { text-align: center; padding: 48px 24px; }
+.apply-form-success h3 { color: var(--navy); margin-bottom: 10px; }
+.apply-form-success p { color: var(--muted); }
+.apply-success-mark { font-size: 3rem; margin-bottom: 16px; color: var(--teal); }
+
+@media (max-width: 768px) {
+  .careers-comp-grid { grid-template-columns: 1fr; gap: 28px; }
+  .careers-hero { padding-top: 112px; padding-bottom: 40px; }
+  .careers-hero p { margin-bottom: 16px; font-size: 1rem; }
+  .careers-apply-section { padding-top: 20px; padding-bottom: 48px; }
+  .careers-apply-intro { margin-bottom: 12px; }
+  .open-roles-grid { grid-template-columns: minmax(0, 1fr); }
+  .apply-form-wrap { padding-bottom: 28px; }
+}
+@media (max-width: 640px) {
+  .apply-form-wrap { padding: 24px 16px 32px; }
+  .pill-option { flex: 1 1 calc(50% - 10px); }
+  .form-row { gap: 0; }
+}

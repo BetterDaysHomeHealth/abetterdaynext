@@ -5,31 +5,82 @@ import { Footer } from "@/components/Footer";
 import { CareerFormSuccess, CareerFormWrap } from "@/components/CareerFormWrap";
 import { FormSentGate } from "@/components/FormSentGate";
 import { Icon, type IconName } from "@/components/Icon";
+import { resolveApplicantSource } from "@/lib/careers";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Careers | Better Days Home Health | Hampton Roads, VA",
+  title: "Caregiver Careers | Better Days Home Health | Hampton Roads, VA",
   description:
-    "Join the Better Days Home Health team. We are hiring PCAs, CNAs, HHAs, and a Community Liaison in Hampton Roads, Virginia. Apply today.",
+    "Apply to join Better Days Home Health as a PCA, CNA, or HHA in Hampton Roads. Non-skilled personal care jobs with flexible shifts. Competitive hourly pay, discussed during your interview.",
   path: "/careers",
 });
 
-export default function CareersPage() {
+export default async function CareersPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const params = await searchParams;
+  const source = resolveApplicantSource(params.source, params.utm_source);
+
   return (
     <>
       <Nav />
 
-      {/* PAGE HERO */}
-      <section className="page-hero">
+      <section className="page-hero careers-hero">
         <div className="container page-hero-content">
-          <span className="page-hero-badge"><Icon name="sparkles" /> &nbsp; We Are Hiring &mdash; Hampton Roads, VA</span>
-          <h1>Join Our Team</h1>
-          <p>Make a real difference in patients&apos; lives. We are looking for compassionate, skilled professionals to join the Better Days family.</p>
-          <Link href="#apply" className="btn btn-gold" style={{ marginTop: "8px" }}>Apply Now</Link>
+          <span className="page-hero-badge"><Icon name="sparkles" /> &nbsp; Now Hiring Caregivers &mdash; Hampton Roads, VA</span>
+          <h1>Apply in 2 Minutes</h1>
+          <p>
+            Join Better Days Home Health as a PCA, CNA, or HHA. We provide non-skilled personal care
+            for clients and families at home. Competitive hourly pay, discussed during your interview.
+          </p>
+          <div className="careers-hero-actions">
+            <Link href="#apply" className="btn btn-gold">Start Your Application</Link>
+            <Link href="tel:7577157829" className="btn btn-outline">Call (757) 715-7829</Link>
+          </div>
         </div>
       </section>
 
-      {/* WHY WORK WITH US */}
+      <section className="section careers-apply-section" id="apply">
+        <div className="container">
+          <div className="careers-apply-intro">
+            <span className="eyebrow">Caregiver Application</span>
+            <p>
+              A resume is optional. Competitive hourly pay, discussed during your interview.
+            </p>
+          </div>
+
+          <Suspense fallback={<CareerFormWrap source={source} />}>
+            <FormSentGate param="applied" success={<CareerFormSuccess />}>
+              <CareerFormWrap source={source} />
+            </FormSentGate>
+          </Suspense>
+        </div>
+      </section>
+
+      <section className="section-sm" style={{ background: "var(--navy)" }}>
+        <div className="container reveal">
+          <div className="careers-comp-grid">
+            <div>
+              <div className="careers-comp-icon"><Icon name="wallet" className="icon-gold" /></div>
+              <h4>Competitive Hourly Pay</h4>
+              <p>Competitive hourly pay, discussed during your interview.</p>
+            </div>
+            <div>
+              <div className="careers-comp-icon"><Icon name="clock" className="icon-gold" /></div>
+              <h4>FT &bull; PT &bull; PRN</h4>
+              <p>Days, evenings, overnights, and weekends. We work around your life.</p>
+            </div>
+            <div>
+              <div className="careers-comp-icon"><Icon name="hand-heart" className="icon-gold" /></div>
+              <h4>Personal Care Work</h4>
+              <p>Bathing, meals, companionship, respite, and light housekeeping in clients&apos; homes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="section">
         <div className="container">
           <div className="reveal" style={{ textAlign: "center", marginBottom: "52px" }}>
@@ -37,63 +88,42 @@ export default function CareersPage() {
             <h2 className="display" style={{ fontSize: "clamp(1.9rem,3.5vw,2.6rem)", color: "var(--navy)", marginBottom: "14px" }}>
               A Team Worth Joining
             </h2>
-            <p style={{ color: "var(--muted)", maxWidth: "560px", margin: "0 auto" }}>We have built a workplace where caregivers and community partners can do their best work, grow their careers, and genuinely impact the lives of patients and families in our community.</p>
+            <p style={{ color: "var(--muted)", maxWidth: "560px", margin: "0 auto" }}>
+              Caregivers here support clients and families with daily living at home. The work is personal,
+              local, and built around schedules that fit real life.
+            </p>
           </div>
 
           <div className="perks-grid">
             <div className="perk-card reveal reveal-delay-1">
               <div className="perk-icon"><Icon name="house" /></div>
               <h4>Work in the Community You Live In</h4>
-              <p>Home health lets you serve patients right in your own community. Build lasting relationships with patients and families across Hampton Roads without hospital shift restrictions.</p>
+              <p>Serve clients in their homes across Hampton Roads. Build lasting relationships with clients and families without hospital shift restrictions.</p>
             </div>
             <div className="perk-card reveal reveal-delay-2">
               <div className="perk-icon"><Icon name="clock" /></div>
               <h4>Flexible Scheduling — FT, PT &amp; PRN</h4>
-              <p>We offer full-time, part-time, and per diem (PRN) positions. We work with you to build a schedule that fits your life &mdash; whether you need consistent hours or supplemental income.</p>
+              <p>We offer full-time, part-time, and per diem (PRN) positions. We work with you to build a schedule that fits your life.</p>
             </div>
             <div className="perk-card reveal reveal-delay-1">
               <div className="perk-icon"><Icon name="graduation-cap" /></div>
-              <h4>CEU &amp; License Support</h4>
-              <p>We support continuing education and can assist with CEU resources to help certified aides maintain their credentials and grow professionally.</p>
+              <h4>Training Support</h4>
+              <p>We support continuing education so certified aides can maintain their credentials and keep growing in personal care work.</p>
             </div>
             <div className="perk-card reveal reveal-delay-2">
               <div className="perk-icon"><Icon name="hand-heart" /></div>
-              <h4>Meaningful, Patient-Centered Work</h4>
-              <p>In home care, you are often a consistent, trusted presence in a patient&apos;s daily life. The relationships you build and the impact you have are profoundly meaningful.</p>
+              <h4>Meaningful, Client-Centered Work</h4>
+              <p>You are often a consistent, trusted presence in a client&apos;s daily life. The relationships you build with clients and families are the heart of the job.</p>
             </div>
             <div className="perk-card reveal reveal-delay-3">
               <div className="perk-icon"><Icon name="trending-up" /></div>
               <h4>Room to Grow</h4>
-              <p>As Better Days grows, so does the team. Whether you&apos;re a caregiver building experience or a liaison growing a referral network, there is real opportunity here.</p>
+              <p>As Better Days grows, so does the team. Whether you are starting as a caregiver or already certified, there is a place to keep building experience.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* COMP STRIP */}
-      <section className="section-sm" style={{ background: "var(--navy)" }}>
-        <div className="container reveal">
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "24px", textAlign: "center" }}>
-            <div>
-              <div style={{ fontSize: "1.8rem", marginBottom: "8px" }}><Icon name="wallet" className="icon-gold" /></div>
-              <h4 style={{ color: "var(--white)", fontSize: ".95rem", marginBottom: "5px" }}>Competitive Pay</h4>
-              <p style={{ color: "rgba(255,255,255,.55)", fontSize: ".82rem" }}>Rates competitive with Hampton Roads market. Discussed during your intake call.</p>
-            </div>
-            <div>
-              <div style={{ fontSize: "1.8rem", marginBottom: "8px" }}><Icon name="clock" className="icon-gold" /></div>
-              <h4 style={{ color: "var(--white)", fontSize: ".95rem", marginBottom: "5px" }}>FT &bull; PT &bull; PRN</h4>
-              <p style={{ color: "rgba(255,255,255,.55)", fontSize: ".82rem" }}>All schedule types available. We work around your life.</p>
-            </div>
-            <div>
-              <div style={{ fontSize: "1.8rem", marginBottom: "8px" }}><Icon name="graduation-cap" className="icon-gold" /></div>
-              <h4 style={{ color: "var(--white)", fontSize: ".95rem", marginBottom: "5px" }}>CEU Support</h4>
-              <p style={{ color: "rgba(255,255,255,.55)", fontSize: ".82rem" }}>Resources and support for continuing education and license renewal.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* OPEN ROLES */}
       <section className="section" style={{ background: "var(--cream-dark)" }}>
         <div className="container">
           <div className="reveal" style={{ textAlign: "center", marginBottom: "52px" }}>
@@ -101,14 +131,16 @@ export default function CareersPage() {
             <h2 className="display" style={{ fontSize: "clamp(1.9rem,3.5vw,2.6rem)", color: "var(--navy)", marginBottom: "14px" }}>
               Current Openings
             </h2>
-            <p style={{ color: "var(--muted)", maxWidth: "520px", margin: "0 auto" }}>We are actively hiring for all of the following positions. Qualified candidates are encouraged to apply regardless of experience level.</p>
+            <p style={{ color: "var(--muted)", maxWidth: "520px", margin: "0 auto" }}>
+              We are hiring caregivers for non-skilled personal care. Apply with the form above, even if you are still finishing training.
+            </p>
           </div>
 
           <div className="open-roles-grid">
             {[
-              { icon: "hand-heart", title: "Personal Care Aide (PCA)", desc: "Provide compassionate personal care and daily living assistance to patients in their homes throughout Hampton Roads. Duties include bathing, grooming, dressing, meal preparation, companionship, medication reminders, and light housekeeping. PCA training required.", delay: 1 },
-              { icon: "stethoscope", title: "Certified Nursing Assistant (CNA)", desc: "Provide personal care, basic health observations, and daily living support for patients in their homes. CNAs assist with bathing, grooming, vital signs monitoring, and patient comfort. Active Virginia CNA certification required.", delay: 2 },
-              { icon: "house", title: "Home Health Aide (HHA)", desc: "Assist patients with personal care, light housekeeping, and daily living activities as part of a coordinated home care plan. HHA certification or equivalent training required.", delay: 3 },
+              { icon: "hand-heart", title: "Personal Care Aide (PCA)", desc: "Help clients with bathing, grooming, dressing, meal preparation, companionship, medication reminders, and light housekeeping in their homes throughout Hampton Roads.", delay: 1 },
+              { icon: "stethoscope", title: "Certified Nursing Assistant (CNA)", desc: "Provide personal care and daily living support for clients at home, including bathing, grooming, dressing, meals, and comfort. Active Virginia CNA certification required. This is non-skilled personal care, not clinical nursing.", delay: 2 },
+              { icon: "house", title: "Home Health Aide (HHA)", desc: "Assist clients with personal care, light housekeeping, meal preparation, companionship, and respite as part of a home care plan. HHA certification or equivalent training required.", delay: 3 },
             ].map((role) => (
               <div key={role.title} className={`open-role-card reveal reveal-delay-${role.delay}`}>
                 <div className="open-role-header">
@@ -123,7 +155,6 @@ export default function CareersPage() {
             ))}
           </div>
 
-          {/* Community Liaison — full-width featured card */}
           <div className="open-role-card reveal" style={{ marginTop: "24px", borderColor: "var(--gold)", borderWidth: "2px" }}>
             <div className="open-role-header">
               <div className="open-role-title">
@@ -133,62 +164,56 @@ export default function CareersPage() {
               <span className="open-role-badge">Hiring Now</span>
             </div>
             <p style={{ marginBottom: "16px" }}>
-              Build and maintain referral relationships with hospital discharge planners, social workers, skilled nursing facilities, assisted living facilities, and physician offices across Hampton Roads &mdash; including Sentara and Bon Secours systems. This is a commission-based role built for someone with healthcare connections who wants to grow a territory on their own terms — no office hours, no micromanagement.
+              Build and maintain referral relationships with hospital discharge planners, social workers, skilled nursing facilities, assisted living facilities, and physician offices across Hampton Roads &mdash; including Sentara and Bon Secours systems. This is a commission-based role for someone with healthcare connections who wants to grow a territory independently.
             </p>
             <p style={{ fontSize: "0.85rem", color: "var(--muted)" }}>
-              Ideal background: home health, social work, discharge planning, or medical sales. Existing Hampton Roads healthcare relationships preferred but not required. Reliable transportation required.
+              Ideal background: home health, social work, discharge planning, or medical sales. Reliable transportation required.
+              Call (757) 715-7829, or apply with the caregiver form above and note Community Liaison in the experience box.
             </p>
           </div>
         </div>
       </section>
 
-      {/* HOW TO APPLY */}
-      <section className="section" id="apply">
+      <section className="section">
         <div className="container">
           <div className="reveal" style={{ textAlign: "center", marginBottom: "52px" }}>
             <span className="eyebrow">Application Process</span>
             <h2 className="display" style={{ fontSize: "clamp(1.9rem,3.5vw,2.6rem)", color: "var(--navy)", marginBottom: "14px" }}>
               How to Apply
             </h2>
-            <p style={{ color: "var(--muted)", maxWidth: "520px", margin: "0 auto" }}>Our hiring process is straightforward and respectful of your time. Here is what to expect.</p>
+            <p style={{ color: "var(--muted)", maxWidth: "520px", margin: "0 auto" }}>Our hiring process is straightforward and respectful of your time.</p>
           </div>
 
           <div className="apply-steps-grid">
             <div className="apply-step reveal reveal-delay-1">
               <div className="apply-step-num">1</div>
               <h4>Submit Your Application</h4>
-              <p>Fill out the quick form below with your basic information and the role you are applying for. Takes less than two minutes.</p>
+              <p>Fill out the short form at the top of this page. It takes about two minutes on a phone.</p>
             </div>
             <div className="apply-step reveal reveal-delay-2">
               <div className="apply-step-num">2</div>
               <h4>We Will Be in Touch</h4>
-              <p>A member of our team will reach out within a few business days to discuss your background, availability, and the position in more detail.</p>
+              <p>A member of our team will reach out within a few business days to discuss your availability and the next step.</p>
             </div>
             <div className="apply-step reveal reveal-delay-3">
               <div className="apply-step-num">3</div>
               <h4>Credentialing &amp; Onboarding</h4>
-              <p>Once we move forward, we handle credential verification, background checks, and onboarding orientation so you can begin serving patients right away.</p>
+              <p>If we move forward, we handle credential verification, background checks, and orientation so you can begin supporting clients.</p>
             </div>
           </div>
 
-          {/* Application Form */}
-          <div style={{ marginTop: "64px" }} className="reveal">
-            <Suspense fallback={<CareerFormWrap />}>
-              <FormSentGate param="applied" success={<CareerFormSuccess />}>
-                <CareerFormWrap />
-              </FormSentGate>
-            </Suspense>
+          <div className="careers-apply-again reveal">
+            <Link href="#apply" className="btn btn-primary">Back to the Application</Link>
           </div>
         </div>
       </section>
 
-      {/* CTA BAND */}
       <section className="section cta-band">
         <div className="container">
           <div className="cta-band-inner reveal">
             <div className="cta-band-text">
               <h2>Ready to Make a Difference?</h2>
-              <p>Join a team where your skills, compassion, and dedication are valued every single day.</p>
+              <p>Join a team where your compassion and reliability help clients and families have better days at home.</p>
             </div>
             <div className="cta-band-actions">
               <Link href="tel:7577157829" className="cta-phone-link">
