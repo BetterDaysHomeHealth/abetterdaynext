@@ -1381,7 +1381,8 @@ footer {
 /* ── PAGE HERO (inner pages) ───────────────────────────────── */
 .page-hero {
   background: var(--navy);
-  padding: 160px 0 80px;
+  /* Bottom padding must clear the 60px cream arch plus breathing room. */
+  padding: 160px 0 120px;
   position: relative;
   overflow: hidden;
 }
@@ -1392,8 +1393,10 @@ footer {
   height: 60px;
   background: var(--cream);
   clip-path: ellipse(55% 100% at 50% 100%);
+  z-index: 0;
+  pointer-events: none;
 }
-.page-hero-content { position: relative; text-align: center; }
+.page-hero-content { position: relative; z-index: 1; text-align: center; }
 .page-hero h1 { color: var(--white); margin-bottom: 14px; font-size: clamp(2rem, 4vw, 3rem); font-family: var(--font-display), Georgia, serif; font-weight: 700; }
 .page-hero p { color: rgba(255,255,255,.65); font-size: 1.1rem; max-width: 560px; margin: 0 auto 24px; }
 
@@ -2381,7 +2384,7 @@ a.city-pill { text-decoration: none; }
 .hhh-sp-num .bd-icon { font-size: 1.3rem; }
 
 /* ── CAREGIVER INTAKE FUNNEL ──────────────────────────────── */
-.careers-hero { padding: 128px 0 48px; }
+.careers-hero { padding: 128px 0 120px; }
 .careers-hero-actions {
   display: flex;
   gap: 12px;
@@ -2577,7 +2580,7 @@ a.city-pill { text-decoration: none; }
 
 @media (max-width: 768px) {
   .careers-comp-grid { grid-template-columns: 1fr; gap: 28px; }
-  .careers-hero { padding-top: 112px; padding-bottom: 40px; }
+  .careers-hero { padding-top: 112px; padding-bottom: 120px; }
   .careers-hero p { margin-bottom: 16px; font-size: 1rem; }
   .careers-apply-section { padding-top: 20px; padding-bottom: 48px; }
   .careers-apply-intro { margin-bottom: 12px; }
