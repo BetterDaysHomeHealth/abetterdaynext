@@ -31,6 +31,20 @@ export const CAREER_SCHEDULE_TYPES = [
 
 export const RESUME_MAX_BYTES = 5 * 1024 * 1024;
 
+export const CAREERS_TRACK_DEDUP_WINDOW_MS = 10 * 60 * 1000;
+
+export function normalizeApplicantEmail(email: string): string {
+  return email.trim().toLowerCase();
+}
+
+export function normalizeApplicantPhone(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length === 11 && digits.startsWith("1")) {
+    return digits.slice(1);
+  }
+  return digits;
+}
+
 export type CareerApplicationPayload = {
   fullName: string;
   phone: string;

@@ -13,3 +13,5 @@ Email notifications to `admin@abetterdayforyou.com` work without this step. Conn
 7. Redeploy the site.
 
 If the webhook is missing or times out, the careers form still emails the application through FormSubmit. Resume files stay on the email only; the sheet stores the filename.
+
+The Apps Script webhook skips a second row when the same email or phone number is submitted again within 10 minutes. After changing `docs/careers-sheet-webhook.gs`, paste the new script into the Apps Script project, then **Deploy → Manage deployments → Edit → New version** so the live web app uses the update.

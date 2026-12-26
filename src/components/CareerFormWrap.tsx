@@ -1,5 +1,7 @@
+"use client";
+
 import Link from "next/link";
-import { CareerFormEnhancer } from "@/components/CareerFormEnhancer";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   CAREER_CERTIFICATIONS,
   CAREER_CITIES,
@@ -7,9 +9,134 @@ import {
   CAREER_SHIFTS,
   CAREERS_APPLY_NEXT_URL,
   FORMSUBMIT_CAREERS_ACTION,
+  RESUME_MAX_BYTES,
 } from "@/lib/careers";
 
+const TRACK_TIMEOUT_MS = 3000;
+
+function checkedValues(form: HTMLFormElement, name: string): string[] {
+  return Array.from(form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)).map(
+    (input) => input.value,
+  );
+}
+
+function collectPayload(form: HTMLFormElement) {
+  const data = new FormData(form);
+  const resume = data.get("resume");
+  const resumeFilename = resume instanceof File && resume.name ? resume.name : "";
+
+  return {
+    fullName: String(data.get("fullName") ?? ""),
+    phone: String(data.get("phone") ?? ""),
+    email: String(data.get("email") ?? ""),
+    city: String(data.get("city") ?? ""),
+    certifications: checkedValues(form, "certifications"),
+    shifts: checkedValues(form, "shifts"),
+    scheduleTypes: checkedValues(form, "scheduleTypes"),
+    reliableTransportation: String(data.get("reliableTransportation") ?? ""),
+    experience: String(data.get("experience") ?? ""),
+    resumeFilename,
+    consent: data.get("consent") === "yes",
+    source: String(data.get("source") ?? "direct"),
+    submittedAt: new Date().toISOString(),
+  };
+}
+
+function trackApplication(form: HTMLFormElement) {
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), TRACK_TIMEOUT_MS);
+
+  void fetch("/api/careers/track", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(collectPayload(form)),
+    keepalive: true,
+    signal: controller.signal,
+  })
+    .catch(() => {
+      // Tracker sync is best-effort. Native FormSubmit POST still sends the application.
+    })
+    .finally(() => {
+      window.clearTimeout(timeoutId);
+    });
+}
+
 export function CareerFormWrap({ source = "direct" }: { source?: string }) {
+  const formRef = useRef<HTMLFormElement>(null);
+  const submittingRef = useRef(false);
+  const trackedRef = useRef(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [hasResume, setHasResume] = useState(false);
+  const [resumeError, setResumeError] = useState("");
+
+  useEffect(() => {
+    const resetIfRestored = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      submittingRef.current = false;
+      trackedRef.current = false;
+      setIsSubmitting(false);
+    };
+    window.addEventListener("pageshow", resetIfRestored);
+    return () => window.removeEventListener("pageshow", resetIfRestored);
+  }, []);
+
+  const lockSubmission = (resumeAttached: boolean) => {
+    submittingRef.current = true;
+    setHasResume(resumeAttached);
+    setIsSubmitting(true);
+    const submitButton = formRef.current?.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (submitButton) submitButton.disabled = true;
+  };
+
+  const onCertChange = (event: FormEvent<HTMLInputElement>) => {
+    const form = formRef.current;
+    if (!form) return;
+    const target = event.currentTarget;
+    const noneYet = form.querySelector<HTMLInputElement>('input[name="certifications"][value="None yet"]');
+    if (!noneYet) return;
+
+    if (target === noneYet && noneYet.checked) {
+      form.querySelectorAll<HTMLInputElement>('input[name="certifications"]').forEach((input) => {
+        if (input !== noneYet) input.checked = false;
+      });
+    } else if (target !== noneYet && target.checked) {
+      noneYet.checked = false;
+    }
+  };
+
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const form = event.currentTarget;
+    const resumeInput = form.querySelector<HTMLInputElement>("#appResume");
+    const file = resumeInput?.files?.[0];
+
+    if (submittingRef.current) {
+      event.preventDefault();
+      return;
+    }
+
+    if (file && file.size > RESUME_MAX_BYTES) {
+      event.preventDefault();
+      setResumeError("Please choose a resume under 5 MB, or skip the upload and use the experience box.");
+      resumeInput?.focus();
+      return;
+    }
+
+    setResumeError("");
+    lockSubmission(Boolean(file));
+
+    if (!trackedRef.current) {
+      trackedRef.current = true;
+      trackApplication(form);
+    }
+    // Native FormSubmit POST continues so the application still emails admin.
+  };
+
+  const submitLabel = isSubmitting
+    ? hasResume
+      ? "Uploading resume & submitting…"
+      : "Submitting application…"
+    : "Submit Application";
+
   return (
     <div className="apply-form-wrap">
       <h3>Apply in 2 Minutes</h3>
@@ -27,10 +154,13 @@ export function CareerFormWrap({ source = "direct" }: { source?: string }) {
       </p>
 
       <form
+        ref={formRef}
         id="career-apply-form"
         action={FORMSUBMIT_CAREERS_ACTION}
         method="POST"
         encType="multipart/form-data"
+        onSubmit={onSubmit}
+        aria-busy={isSubmitting}
       >
         <input type="hidden" name="_subject" value="Caregiver Application — Better Days Home Health" />
         <input type="hidden" name="_captcha" value="false" />
@@ -94,7 +224,7 @@ export function CareerFormWrap({ source = "direct" }: { source?: string }) {
           <div className="pill-group">
             {CAREER_CERTIFICATIONS.map((cert) => (
               <label key={cert} className="pill-option">
-                <input type="checkbox" name="certifications" value={cert} />
+                <input type="checkbox" name="certifications" value={cert} onChange={onCertChange} />
                 <span>{cert}</span>
               </label>
             ))}
@@ -158,8 +288,18 @@ export function CareerFormWrap({ source = "direct" }: { source?: string }) {
             id="appResume"
             name="resume"
             accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            onChange={(event) => {
+              setHasResume(Boolean(event.currentTarget.files?.[0]));
+              if (resumeError) setResumeError("");
+            }}
           />
-          <p id="resume-error" className="form-error" hidden />
+          {resumeError ? (
+            <p id="resume-error" className="form-error">
+              {resumeError}
+            </p>
+          ) : (
+            <p id="resume-error" className="form-error" hidden />
+          )}
         </div>
 
         <div className="form-group consent-group">
@@ -169,11 +309,15 @@ export function CareerFormWrap({ source = "direct" }: { source?: string }) {
           </label>
         </div>
 
-        <button type="submit" className="btn btn-primary apply-submit">
-          Submit Application
+        <button type="submit" className="btn btn-primary apply-submit" disabled={isSubmitting}>
+          {submitLabel}
         </button>
+        {isSubmitting ? (
+          <p className="form-hint apply-submit-status" role="status" aria-live="polite">
+            Please wait — do not tap again
+          </p>
+        ) : null}
       </form>
-      <CareerFormEnhancer />
     </div>
   );
 }

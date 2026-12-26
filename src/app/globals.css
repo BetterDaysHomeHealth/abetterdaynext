@@ -2564,6 +2564,17 @@ a.city-pill { text-decoration: none; }
   padding: 16px;
   min-height: 54px;
 }
+.apply-submit:disabled,
+.apply-submit:disabled:hover {
+  opacity: 0.78;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
+}
+.apply-submit-status {
+  text-align: center;
+  margin: 12px 0 0;
+}
 
 .hp-field {
   position: absolute;
