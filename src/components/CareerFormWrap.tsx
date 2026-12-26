@@ -10,6 +10,7 @@ import {
   CAREERS_APPLY_NEXT_URL,
   FORMSUBMIT_CAREERS_ACTION,
   RESUME_MAX_BYTES,
+  normalizeApplicantZipCode,
 } from "@/lib/careers";
 
 const TRACK_TIMEOUT_MS = 3000;
@@ -30,6 +31,7 @@ function collectPayload(form: HTMLFormElement) {
     phone: String(data.get("phone") ?? ""),
     email: String(data.get("email") ?? ""),
     city: String(data.get("city") ?? ""),
+    zipCode: normalizeApplicantZipCode(String(data.get("zipCode") ?? "")),
     certifications: checkedValues(form, "certifications"),
     shifts: checkedValues(form, "shifts"),
     scheduleTypes: checkedValues(form, "scheduleTypes"),
@@ -206,16 +208,32 @@ export function CareerFormWrap({ source = "direct" }: { source?: string }) {
           </div>
         </div>
 
-        <div className="form-group">
-          <label htmlFor="appCity">City *</label>
-          <select id="appCity" name="city" required defaultValue="">
-            <option value="">Select your city...</option>
-            {CAREER_CITIES.map((city) => (
-              <option key={city} value={city}>
-                {city}
-              </option>
-            ))}
-          </select>
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="appCity">City *</label>
+            <select id="appCity" name="city" required defaultValue="">
+              <option value="">Select your city...</option>
+              {CAREER_CITIES.map((city) => (
+                <option key={city} value={city}>
+                  {city}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="form-group">
+            <label htmlFor="appZipCode">ZIP Code *</label>
+            <input
+              type="text"
+              id="appZipCode"
+              name="zipCode"
+              inputMode="numeric"
+              autoComplete="postal-code"
+              pattern="[0-9]{5}"
+              maxLength={5}
+              placeholder="23452"
+              required
+            />
+          </div>
         </div>
 
         <fieldset className="form-fieldset">

@@ -45,11 +45,16 @@ export function normalizeApplicantPhone(phone: string): string {
   return digits;
 }
 
+export function normalizeApplicantZipCode(zipCode: string): string {
+  return zipCode.replace(/\D/g, "").slice(0, 5);
+}
+
 export type CareerApplicationPayload = {
   fullName: string;
   phone: string;
   email: string;
   city: string;
+  zipCode: string;
   certifications: string[];
   shifts: string[];
   scheduleTypes: string[];
@@ -103,6 +108,7 @@ export function parseCareerApplicationPayload(
     phone: phone.slice(0, 40),
     email: email.slice(0, 120),
     city: asString(data.city).slice(0, 80),
+    zipCode: normalizeApplicantZipCode(asString(data.zipCode)),
     certifications: asStringArray(data.certifications).slice(0, 10),
     shifts: asStringArray(data.shifts).slice(0, 10),
     scheduleTypes: asStringArray(data.scheduleTypes).slice(0, 10),

@@ -15,3 +15,11 @@ Email notifications to `admin@abetterdayforyou.com` work without this step. Conn
 If the webhook is missing or times out, the careers form still emails the application through FormSubmit. Resume files stay on the email only; the sheet stores the filename.
 
 The Apps Script webhook skips a second row when the same email or phone number is submitted again within 10 minutes. After changing `docs/careers-sheet-webhook.gs`, paste the new script into the Apps Script project, then **Deploy → Manage deployments → Edit → New version** so the live web app uses the update.
+
+## Column layout
+
+Do not insert a column inside **Columns A–M**. Those 13 columns are the original intake fields, and **Columns N–R** (14–18) hold the live CRM pipeline fields (`Status`, `Owner`, `Last Contacted`, `Notes`, `Next Follow-Up`) used by Dashboard formulas and filter views.
+
+`sheet.appendRow(...)` still writes the exact 13 intake columns A–M. The selected **City** stays the city name only (for example `Virginia Beach`), so Dashboard `COUNTIF(Applicants!$F$2:$F, A20)` formulas keep matching.
+
+**ZIP Code** is stored in **Column S** (column 19). After merge, redeploy `docs/careers-sheet-webhook.gs` as **Version 3**. If `S1` is blank, the script writes the header `ZIP Code`; you can also set `S1` to `ZIP Code` yourself.
