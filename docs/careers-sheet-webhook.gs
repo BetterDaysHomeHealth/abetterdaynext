@@ -10,8 +10,13 @@
  *    CAREERS_SHEET_WEBHOOK_URL
  * 5. Redeploy the site. Submit a test application from /careers.
  *
- * After updating this script, create a new Apps Script version and
- * redeploy the existing web app so production picks up the change.
+ * After updating this script, create a new Apps Script version (Version 3)
+ * and redeploy the existing web app so production picks up the change.
+ *
+ * Columns A–M are the original 13 intake fields. Columns N–R are live CRM
+ * pipeline fields (Status, Owner, Last Contacted, Notes, Next Follow-Up).
+ * ZIP Code is stored in Column S (19) so Dashboard COUNTIF formulas on
+ * City (column F) keep working. Do not insert a column inside A–M.
  *
  * This script only stores hiring intake fields. It does not connect to
  * HomeHealthHub or any clinical / PHI system.
@@ -39,6 +44,7 @@ var DEDUP_CACHE_TTL_SECONDS = 600;
 var EMAIL_COLUMN = 5;
 var PHONE_COLUMN = 4;
 var SUBMITTED_AT_COLUMN = 1;
+var ZIP_COLUMN = 19;
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -68,6 +74,12 @@ function doPost(e) {
       payload.consent ? "Yes" : "No",
     ]);
 
+    var newRow = sheet.getLastRow();
+    ensureZipHeader_(sheet);
+    if (payload.zipCode) {
+      sheet.getRange(newRow, ZIP_COLUMN).setValue(String(payload.zipCode));
+    }
+
     rememberApplicant_(payload);
     return json_({ ok: true });
   } catch (error) {
@@ -95,7 +107,15 @@ function getApplicantSheet_() {
     sheet.appendRow(HEADERS);
     sheet.setFrozenRows(1);
   }
+  ensureZipHeader_(sheet);
   return sheet;
+}
+
+function ensureZipHeader_(sheet) {
+  var headerCell = sheet.getRange(1, ZIP_COLUMN);
+  if (!String(headerCell.getValue() || "").trim()) {
+    headerCell.setValue("ZIP Code");
+  }
 }
 
 function isDuplicateApplicant_(sheet, payload) {
