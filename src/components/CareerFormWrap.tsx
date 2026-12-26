@@ -1,30 +1,6 @@
-"use client";
-
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 
 export function CareerFormWrap() {
-  const searchParams = useSearchParams();
-  const applied = searchParams.get("applied") === "true";
-
-  if (applied) {
-    return (
-      <div className="apply-form-wrap" style={{ textAlign: "center", padding: "48px 24px" }}>
-        <div style={{ fontSize: "3rem", marginBottom: "16px" }}>✓</div>
-        <h3 style={{ color: "var(--navy)", marginBottom: "10px" }}>Application Received!</h3>
-        <p style={{ color: "var(--muted)" }}>
-          Thank you for your interest in joining our team. We will be in touch within a few business days.
-          <br />
-          Questions? Call us at{" "}
-          <Link href="tel:7577157829" style={{ color: "var(--teal)", fontWeight: 700 }}>
-            (757) 715-7829
-          </Link>
-          .
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div className="apply-form-wrap">
       <h3>Apply Now</h3>
@@ -44,7 +20,7 @@ export function CareerFormWrap() {
         <input type="hidden" name="_subject" value="Job Application — Better Days Home Health" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_next" value="https://www.abetterdayforyou.com/careers?applied=true" />
+        <input type="hidden" name="_next" value="https://abetterdayforyou.com/careers?applied=true" />
 
         <div className="form-row">
           <div className="form-group">
@@ -116,6 +92,24 @@ export function CareerFormWrap() {
           Submit Application
         </button>
       </form>
+    </div>
+  );
+}
+
+export function CareerFormSuccess() {
+  return (
+    <div className="apply-form-wrap" style={{ textAlign: "center", padding: "48px 24px" }}>
+      <div style={{ fontSize: "3rem", marginBottom: "16px" }}>✓</div>
+      <h3 style={{ color: "var(--navy)", marginBottom: "10px" }}>Application Received!</h3>
+      <p style={{ color: "var(--muted)" }}>
+        Thank you for your interest in joining our team. We will be in touch within a few business days.
+        <br />
+        Questions? Call us at{" "}
+        <Link href="tel:7577157829" style={{ color: "var(--teal)", fontWeight: 700 }}>
+          (757) 715-7829
+        </Link>
+        .
+      </p>
     </div>
   );
 }

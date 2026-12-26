@@ -1,7 +1,3 @@
-"use client";
-
-import { useState } from "react";
-
 const faqs = [
   {
     q: "Does Medicaid cover personal care aide services in Virginia?",
@@ -30,22 +26,13 @@ const faqs = [
 ];
 
 export function InsuranceFAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggle = (i: number) => {
-    setOpenIndex(openIndex === i ? null : i);
-  };
-
   return (
     <div className="faq-list reveal">
-      {faqs.map((faq, i) => (
-        <div key={i} className={`faq-item${openIndex === i ? " open" : ""}`}>
-          <button className="faq-question btn-faq" onClick={() => toggle(i)}>
-            {faq.q}
-            <span className="faq-chevron">⌄</span>
-          </button>
+      {faqs.map((faq) => (
+        <details key={faq.q} className="faq-item">
+          <summary className="faq-question">{faq.q}</summary>
           <div className="faq-answer">{faq.a}</div>
-        </div>
+        </details>
       ))}
     </div>
   );

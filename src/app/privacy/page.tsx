@@ -38,7 +38,7 @@ export default function PrivacyPage() {
             <div className="privacy-section">
               <h2>1. Who We Are</h2>
               <p>Better Days Home Health (&ldquo;Better Days,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is a Virginia Department of Health-licensed home care agency serving Hampton Roads, Virginia. We provide non-skilled personal care in patients&rsquo; homes, including personal care aide (PCA), certified nursing assistant (CNA), and home health aide (HHA) support, meal preparation, companionship, respite care, light housekeeping, and medication reminders.</p>
-              <p>This Privacy Policy explains how we collect, use, share, and protect information when you visit our website at <strong>www.abetterdayforyou.com</strong>, submit an inquiry, or otherwise interact with us online.</p>
+              <p>This Privacy Policy explains how we collect, use, share, and protect information when you visit our website at <strong>abetterdayforyou.com</strong>, submit an inquiry, or otherwise interact with us online.</p>
             </div>
 
             <div className="privacy-section">

@@ -20,9 +20,9 @@ export default function InsurancePage() {
       {/* PAGE HERO */}
       <section className="page-hero">
         <div className="container page-hero-content">
-          <span className="page-hero-badge"><Icon name="clipboard" /> &nbsp; Medicaid &bull; Sentara &bull; Commercial &bull; Private Pay</span>
+          <span className="page-hero-badge"><Icon name="clipboard" /> &nbsp; Private Pay &bull; Medicaid &bull; Sentara &bull; Commercial</span>
           <h1>Insurance &amp; Coverage</h1>
-          <p>We accept Medicaid, Sentara, most commercial plans, and private pay. Quality personal home care should be accessible to every family in Hampton Roads.</p>
+          <p>Private pay is welcome, and we also accept Medicaid, Sentara, and most commercial plans. Quality personal home care should be accessible to every family in Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, Suffolk, and Carrollton.</p>
         </div>
       </section>
 
@@ -38,7 +38,19 @@ export default function InsurancePage() {
           </div>
 
           <div className="ins-page-cards">
-            <div className="ins-page-card reveal reveal-delay-1">
+            <div className="ins-page-card reveal reveal-delay-1" style={{ borderColor: "var(--teal)", boxShadow: "0 0 0 1px var(--teal)" }}>
+              <div className="ins-page-icon" style={{ background: "var(--gold-light)" }}><Icon name="wallet" /></div>
+              <h3>Private Pay</h3>
+              <p>Private pay is welcome. For patients who prefer to self-pay or whose insurance does not cover a specific service, we offer flexible private pay arrangements. Our team will work with you to find an affordable schedule that meets your care needs.</p>
+              <ul className="ins-page-list">
+                <li>Flexible scheduling options</li>
+                <li>Transparent, upfront pricing</li>
+                <li>No long-term contracts required</li>
+                <li>Available for any level of personal care</li>
+              </ul>
+            </div>
+
+            <div className="ins-page-card reveal reveal-delay-2">
               <div className="ins-page-icon" style={{ background: "var(--teal-light)" }}><Icon name="hospital" /></div>
               <h3>Medicaid</h3>
               <p>We are a participating Virginia Medicaid provider. Medicaid can cover personal care aide services for eligible patients through the CCC Plus Waiver and other programs.</p>
@@ -50,7 +62,7 @@ export default function InsurancePage() {
               </ul>
             </div>
 
-            <div className="ins-page-card reveal reveal-delay-2" style={{ borderColor: "var(--teal)", boxShadow: "0 0 0 1px var(--teal)" }}>
+            <div className="ins-page-card reveal reveal-delay-3">
               <div className="ins-page-icon" style={{ background: "var(--gold-light)" }}><Icon name="shield-check" /></div>
               <h3>Sentara Health Plans</h3>
               <p>Better Days Home Health is an in-network provider for Sentara Health Plans, one of the leading health systems in Hampton Roads. Sentara members can access our personal care services with in-network cost sharing.</p>
@@ -62,7 +74,7 @@ export default function InsurancePage() {
               </ul>
             </div>
 
-            <div className="ins-page-card reveal reveal-delay-3">
+            <div className="ins-page-card reveal reveal-delay-4">
               <div className="ins-page-icon" style={{ background: "var(--rose-light)" }}><Icon name="clipboard" /></div>
               <h3>Commercial Insurance</h3>
               <p>We accept most major commercial health insurance plans. Our billing team will verify your benefits before care begins, so you have a clear picture of your coverage and any cost-sharing responsibilities.</p>
@@ -71,18 +83,6 @@ export default function InsurancePage() {
                 <li>Prior authorization handled by our team</li>
                 <li>Transparent communication on benefits</li>
                 <li>Direct insurance billing</li>
-              </ul>
-            </div>
-
-            <div className="ins-page-card reveal reveal-delay-4">
-              <div className="ins-page-icon" style={{ background: "var(--gold-light)" }}><Icon name="wallet" /></div>
-              <h3>Private Pay</h3>
-              <p>For patients who prefer to self-pay or whose insurance does not cover a specific service, we offer flexible private pay arrangements. Our team will work with you to find an affordable schedule that meets your care needs.</p>
-              <ul className="ins-page-list">
-                <li>Flexible scheduling options</li>
-                <li>Transparent, upfront pricing</li>
-                <li>No long-term contracts required</li>
-                <li>Available for any level of personal care</li>
               </ul>
             </div>
           </div>

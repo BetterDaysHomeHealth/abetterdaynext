@@ -2,7 +2,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { CareerFormWrap } from "@/components/CareerFormWrap";
+import { CareerFormSuccess, CareerFormWrap } from "@/components/CareerFormWrap";
+import { FormSentGate } from "@/components/FormSentGate";
 import { Icon, type IconName } from "@/components/Icon";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -172,8 +173,10 @@ export default function CareersPage() {
 
           {/* Application Form */}
           <div style={{ marginTop: "64px" }} className="reveal">
-            <Suspense fallback={<div className="apply-form-wrap" />}>
-              <CareerFormWrap />
+            <Suspense fallback={<CareerFormWrap />}>
+              <FormSentGate param="applied" success={<CareerFormSuccess />}>
+                <CareerFormWrap />
+              </FormSentGate>
             </Suspense>
           </div>
         </div>

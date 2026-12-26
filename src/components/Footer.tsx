@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SERVICE_AREAS, serviceAreaPath } from "@/lib/service-areas";
 
 export function Footer() {
   return (
@@ -15,8 +16,9 @@ export function Footer() {
               className="footer-logo-img"
             />
             <p>
-              A Virginia Department of Health-licensed home care agency committed to delivering
-              compassionate personal care throughout Hampton Roads.
+              A Virginia Department of Health-licensed personal care agency committed to delivering
+              compassionate non-skilled home care in Virginia Beach, Norfolk, Chesapeake, Portsmouth,
+              Hampton, Newport News, Suffolk, and Carrollton.
             </p>
           </div>
 
@@ -28,6 +30,18 @@ export function Footer() {
               <li><Link href="/services">Home Health Aides (HHA)</Link></li>
               <li><Link href="/services">Meal Preparation</Link></li>
               <li><Link href="/services">Companionship &amp; Support</Link></li>
+              <li><Link href="/conditions">Who We Help</Link></li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h4>Service Areas</h4>
+            <ul>
+              {SERVICE_AREAS.map((area) => (
+                <li key={area.slug}>
+                  <Link href={serviceAreaPath(area.slug)}>{area.name}</Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -36,6 +50,7 @@ export function Footer() {
             <ul>
               <li><Link href="/about">About Us</Link></li>
               <li><Link href="/insurance">Insurance &amp; Coverage</Link></li>
+              <li><Link href="/providers">For Providers</Link></li>
               <li><Link href="/careers">Careers &mdash; Apply Now</Link></li>
               <li><Link href="/contact">Contact Us</Link></li>
               <li><Link href="tel:7577157829">(757) 715-7829</Link></li>
@@ -64,7 +79,7 @@ export function Footer() {
         <div className="footer-bottom">
           <span>
             &copy; {new Date().getFullYear()} Better Days Home Health. All rights reserved.
-            &nbsp;&middot;&nbsp; Virginia DOH Licensed Home Health Agency
+            &nbsp;&middot;&nbsp; Virginia DOH Licensed Personal Care Agency
           </span>
         </div>
       </div>
