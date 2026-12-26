@@ -175,7 +175,7 @@ export default function HomePage() {
             <div className="about-right reveal reveal-delay-2">
               <figure className="owner-card">
                 <div className="owner-photo">
-                  <Image src="/jessica-owner.avif" alt="Jessica Curran, Owner and Founder of Better Days Home Health" width={375} height={915} />
+                  <Image src="/jessica-owner.avif" alt="Jessica Curran, Owner and Founder of Better Days Home Health" width={1166} height={1349} />
                 </div>
                 <figcaption className="owner-caption">
                   <strong>Jessica Curran</strong>

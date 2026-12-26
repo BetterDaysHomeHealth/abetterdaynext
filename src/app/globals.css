@@ -2186,7 +2186,7 @@ h1, h2, h3, .display { font-optical-sizing: auto; letter-spacing: -.01em; }
   background: var(--gold-light);
   box-shadow: 0 24px 60px rgba(31,45,69,.15);
 }
-.owner-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
+.owner-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .owner-caption {
   margin-top: 20px;
   text-align: center;
