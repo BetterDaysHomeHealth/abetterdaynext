@@ -14,7 +14,7 @@ const PROGRAM_NOTICE: Record<StaffReferralTrack, string> = {
   caregiver:
     "For active Better Days W-2 employees referring a caregiver (PCA, CNA, HHA, or personal care aide). Qualified referrals are logged under the Better Days Caregiver Referral Program.",
   client:
-    "For active Better Days W-2 employees referring a private-pay family needing non-skilled personal care in Hampton Roads. Qualified referrals are logged under the Better Days Private-Pay Client Referral Program.",
+    "For active Better Days team members referring a family needing non-skilled personal care in Hampton Roads (private pay, Medicaid, Sentara, or commercial insurance). Qualified referrals are logged under the Better Days Client Referral Program—the office confirms eligibility.",
 };
 
 const REFERRED_NAME_LABEL: Record<StaffReferralTrack, string> = {
