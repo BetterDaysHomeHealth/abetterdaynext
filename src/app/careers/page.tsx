@@ -5,8 +5,10 @@ import { Footer } from "@/components/Footer";
 import { CareerFormSuccess, CareerFormWrap } from "@/components/CareerFormWrap";
 import { FormSentGate } from "@/components/FormSentGate";
 import { Icon, type IconName } from "@/components/Icon";
+import { JsonLd } from "@/components/JsonLd";
 import { resolveApplicantSource } from "@/lib/careers";
 import { pageMetadata } from "@/lib/metadata";
+import { jobPostingJsonLd } from "@/lib/schema";
 
 export const metadata = pageMetadata({
   title: "Caregiver Careers | Better Days Home Health | Hampton Roads, VA",
@@ -25,6 +27,7 @@ export default async function CareersPage({
 
   return (
     <>
+      <JsonLd data={jobPostingJsonLd()} />
       <Nav />
 
       <section className="page-hero careers-hero">
