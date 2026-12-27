@@ -41,6 +41,17 @@ export function ContactFormWrap() {
         </div>
 
         <div className="form-group">
+          <label htmlFor="referredBy">Referred By (optional)</label>
+          <input
+            type="text"
+            id="referredBy"
+            name="referredBy"
+            placeholder="Better Days staff member's name"
+            autoComplete="off"
+          />
+        </div>
+
+        <div className="form-group">
           <label htmlFor="city">City / Location</label>
           <select id="city" name="city">
             <option value="">Select your city...</option>

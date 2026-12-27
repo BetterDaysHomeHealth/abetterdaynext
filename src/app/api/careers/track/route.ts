@@ -69,10 +69,12 @@ export async function POST(request: Request) {
   const timeout = setTimeout(() => controller.abort(), WEBHOOK_TIMEOUT_MS);
 
   try {
+    const webhookPayload = { ...payload };
+    delete webhookPayload.referredBy;
     const response = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(webhookPayload),
       signal: controller.signal,
     });
 

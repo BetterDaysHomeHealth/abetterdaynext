@@ -40,6 +40,7 @@ function collectPayload(form: HTMLFormElement) {
     resumeFilename,
     consent: data.get("consent") === "yes",
     source: String(data.get("source") ?? "direct"),
+    referredBy: String(data.get("referredBy") ?? ""),
     submittedAt: new Date().toISOString(),
   };
 }
@@ -206,6 +207,17 @@ export function CareerFormWrap({ source = "direct" }: { source?: string }) {
               required
             />
           </div>
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="appReferredBy">Referred By (optional)</label>
+          <input
+            type="text"
+            id="appReferredBy"
+            name="referredBy"
+            placeholder="Staff member's name"
+            autoComplete="off"
+          />
         </div>
 
         <div className="form-row">
