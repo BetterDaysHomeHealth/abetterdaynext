@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Icon } from "@/components/Icon";
 import { pageMetadata } from "@/lib/metadata";
-import { EMAIL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
+import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 
 const trainingAppUrl = process.env.NEXT_PUBLIC_TRAINING_APP_URL?.trim() ?? "";
 
@@ -71,12 +72,16 @@ export default function StaffPage() {
 
             <div className="staff-hub-card reveal reveal-delay-2">
               <div className="staff-hub-icon">
-                <Icon name="phone" />
+                <Icon name="handshake" />
               </div>
-              <h2>Office Contact</h2>
-              <div className="staff-hub-contacts">
-                <a href={PHONE_TEL}>{PHONE_DISPLAY}</a>
-                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <h2>Referrals</h2>
+              <div className="staff-hub-actions staff-hub-actions-stack">
+                <Link href="/careers?source=staff-referral" className="btn btn-primary">
+                  Refer a Caregiver
+                </Link>
+                <Link href="/contact?source=staff-referral" className="btn btn-gold">
+                  Refer a Client
+                </Link>
               </div>
             </div>
           </div>

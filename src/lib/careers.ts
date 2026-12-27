@@ -64,6 +64,7 @@ export type CareerApplicationPayload = {
   consent: boolean;
   source: string;
   submittedAt: string;
+  referredBy?: string;
 };
 
 function firstParam(value: string | string[] | undefined): string {
@@ -78,6 +79,17 @@ export function resolveApplicantSource(
   const raw = firstParam(source).trim() || firstParam(utmSource).trim() || "direct";
   const cleaned = raw.replace(/[^\w.\-+ /]/g, "").slice(0, 80).trim();
   return cleaned || "direct";
+}
+
+export function normalizeReferredBy(value: string): string {
+  return value.replace(/[^\w.\-+ ']/g, "").replace(/\s+/g, " ").slice(0, 80).trim();
+}
+
+export function appendReferredBy(source: string, referredBy: string): string {
+  const name = normalizeReferredBy(referredBy);
+  if (!name) return source;
+  if (source.includes(`(Referred by ${name})`)) return source;
+  return `${source} (Referred by ${name})`.slice(0, 160);
 }
 
 function asString(value: unknown): string {
@@ -116,7 +128,11 @@ export function parseCareerApplicationPayload(
     experience: asString(data.experience).slice(0, 4000),
     resumeFilename: asString(data.resumeFilename).slice(0, 200),
     consent: data.consent === true || data.consent === "yes" || data.consent === "on",
-    source: resolveApplicantSource(asString(data.source), undefined),
+    source: appendReferredBy(
+      resolveApplicantSource(asString(data.source), undefined),
+      asString(data.referredBy),
+    ),
     submittedAt: asString(data.submittedAt) || new Date().toISOString(),
+    referredBy: normalizeReferredBy(asString(data.referredBy)) || undefined,
   };
 }
