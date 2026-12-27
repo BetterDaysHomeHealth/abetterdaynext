@@ -2259,6 +2259,114 @@ a.city-pill { text-decoration: none; }
   .staff-hub-actions .btn { white-space: normal; text-align: center; }
 }
 
+.staff-signin-card,
+.staff-referral-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 24px;
+  padding: 40px 36px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.staff-signin-card {
+  text-align: center;
+}
+.staff-signin-card .staff-hub-icon {
+  margin: 0 auto 18px;
+}
+.staff-signin-card h2,
+.staff-referral-card h2 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.staff-signin-card > p,
+.staff-signin-inactive {
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+.staff-signin-form {
+  text-align: left;
+}
+.staff-signin-submit,
+.staff-referral-submit {
+  width: 100%;
+  justify-content: center;
+}
+.staff-signin-back {
+  margin: 22px 0 0;
+}
+.staff-signin-back a {
+  color: var(--teal);
+  font-weight: 700;
+}
+.staff-referral-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.staff-referral-toolbar .eyebrow {
+  display: inline-block;
+  margin-bottom: 6px;
+}
+.staff-referral-toggle {
+  margin-bottom: 18px;
+}
+.staff-referral-toggle-btn {
+  min-height: 52px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.staff-referral-toggle-btn.is-active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--white);
+}
+.staff-program-notice {
+  background: var(--gold-light);
+  border: 1.5px solid rgba(201,154,46,.35);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 0 0 16px;
+  color: var(--navy);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.staff-referral-phi {
+  margin: 0 0 22px;
+}
+.staff-referral-success {
+  text-align: center;
+  padding: 12px 0 8px;
+}
+.staff-referral-success p {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+.staff-referral-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .staff-signin-card,
+  .staff-referral-card { padding: 28px 20px; }
+  .staff-referral-toolbar { flex-direction: column; }
+}
+
 /* ── CAREGIVER INTAKE FUNNEL ──────────────────────────────── */
 .careers-hero { padding: 128px 0 120px; }
 .careers-hero-actions {
