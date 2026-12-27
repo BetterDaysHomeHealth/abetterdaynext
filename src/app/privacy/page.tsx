@@ -84,7 +84,7 @@ export default function PrivacyPage() {
               <ul>
                 <li><strong>With your insurance company</strong> — to verify benefits and obtain prior authorizations on your behalf</li>
                 <li><strong>With your physician or referring provider</strong> — to coordinate a plan of care</li>
-                <li><strong>With our care coordination platform</strong> — we use Home Health Hub (homehealthhub.care) to manage case intake and staff matching; information shared is limited to what is necessary for care coordination</li>
+                <li><strong>With our intake and scheduling team</strong> — to coordinate personal care services; information shared is limited to what is necessary for care coordination</li>
                 <li><strong>As required by law</strong> — when legally obligated by a court order, subpoena, or government authority</li>
               </ul>
               <p>We do not sell, rent, or trade your personal information with any third party for marketing or commercial purposes.</p>

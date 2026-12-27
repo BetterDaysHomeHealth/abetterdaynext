@@ -22,8 +22,8 @@ Liaison is engaged as an independent contractor and not as an employee of the Co
 Liaison agrees to:
 
 - Build and maintain referral relationships with hospital discharge planners, social workers, skilled nursing facilities, assisted living facilities, and physician offices in the assigned territory
-- Submit referrals through the Company's CRM system (HomeHealthHub)
-- Log all outreach activity weekly in the CRM
+- Submit referrals to the Company's intake team by phone or fax
+- Log all outreach activity weekly with the Company
 - Represent Better Days Home Health in a professional manner at all times
 
 ---

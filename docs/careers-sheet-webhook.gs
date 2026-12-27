@@ -19,7 +19,7 @@
  * City (column F) keep working. Do not insert a column inside A–M.
  *
  * This script only stores hiring intake fields. It does not connect to
- * HomeHealthHub or any clinical / PHI system.
+ * any clinical / PHI system.
  */
 
 var SHEET_NAME = "Applicants";
