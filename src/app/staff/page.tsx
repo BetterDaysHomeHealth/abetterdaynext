@@ -75,12 +75,9 @@ export default function StaffPage() {
                 <Icon name="handshake" />
               </div>
               <h2>Referrals</h2>
-              <div className="staff-hub-actions staff-hub-actions-stack">
-                <Link href="/staff/referral?type=caregiver" className="btn btn-primary">
-                  Refer a Caregiver
-                </Link>
-                <Link href="/staff/referral?type=client" className="btn btn-gold">
-                  Refer a Client
+              <div className="staff-hub-actions">
+                <Link href="/staff/referral" className="btn btn-primary">
+                  Referral Login
                 </Link>
               </div>
             </div>
