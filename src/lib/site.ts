@@ -14,10 +14,11 @@ export const SERVICE_AREA_NAMES = [
   "Newport News",
   "Suffolk",
   "Carrollton",
+  "Williamsburg",
 ] as const;
 
 export const SERVICE_AREA_LIST =
-  "Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, Suffolk, and Carrollton";
+  "Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, Suffolk, Carrollton, and Williamsburg";
 
 export const SERVICE_AREA_LIST_SHORT =
-  "Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, Suffolk, and Carrollton";
+  "Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, Suffolk, Carrollton, and Williamsburg";

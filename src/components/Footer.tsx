@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SERVICE_AREAS, serviceAreaPath } from "@/lib/service-areas";
+import { SERVICE_AREA_LIST } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -17,8 +18,7 @@ export function Footer() {
             />
             <p>
               A Virginia Department of Health-licensed personal care agency committed to delivering
-              compassionate non-skilled home care in Virginia Beach, Norfolk, Chesapeake, Portsmouth,
-              Hampton, Newport News, Suffolk, and Carrollton.
+              compassionate non-skilled home care in {SERVICE_AREA_LIST}.
             </p>
           </div>
 

@@ -98,8 +98,8 @@ export default function HomePage() {
               <div className="hero-card">
                 <div className="hero-card-icon"><MapPin size={22} strokeWidth={1.9} /></div>
                 <div>
-                  <h4>Eight Named Communities</h4>
-                  <p>Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, Suffolk, and Carrollton</p>
+                  <h4>Nine Named Communities</h4>
+                  <p>{SERVICE_AREA_LIST}</p>
                 </div>
               </div>
               <div className="hero-pay">

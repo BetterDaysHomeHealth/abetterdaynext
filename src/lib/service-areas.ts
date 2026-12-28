@@ -175,7 +175,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
     faqs: [
       {
         q: "Do you serve Hampton separately from Newport News?",
-        a: "Yes. Hampton is one of our eight named service communities. Aides provide personal care in Hampton homes; this page is specifically for Hampton families and referral partners.",
+        a: "Yes. Hampton is one of our nine named service communities. Aides provide personal care in Hampton homes; this page is specifically for Hampton families and referral partners.",
       },
       {
         q: "Is private pay available in Hampton?",
@@ -261,7 +261,7 @@ export const SERVICE_AREAS: ServiceArea[] = [
     hero: "Personal care for Carrollton households that want daily living help at home, in this named community.",
     intro: [
       "Carrollton is a distinct community, and families here often want care that respects a quieter residential setting. Better Days Home Health provides non-skilled personal care in Carrollton so clients can stay in their own homes with help for bathing, dressing, meals, light housekeeping, and companionship.",
-      "Carrollton is one of our eight named service communities. If you live in Carrollton and need personal care at home, call us and we will talk through schedule, payment, and whether an aide can cover the hours you need.",
+      "Carrollton is one of our nine named service communities. If you live in Carrollton and need personal care at home, call us and we will talk through schedule, payment, and whether an aide can cover the hours you need.",
     ],
     localHeading: "In-home support written for Carrollton",
     localBody: [
@@ -277,11 +277,45 @@ export const SERVICE_AREAS: ServiceArea[] = [
     faqs: [
       {
         q: "Do you serve Carrollton, or only the larger Hampton Roads cities?",
-        a: "We serve Carrollton. It is one of our eight named communities, along with Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, and Suffolk.",
+        a: "We serve Carrollton. It is one of our nine named communities, along with Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, Suffolk, and Williamsburg.",
       },
       {
         q: "How can a Carrollton family or referral partner reach you?",
         a: "Call (757) 715-7829, email admin@abetterdayforyou.com, or use the contact form. Referral partners may also fax (757) 538-7187. Please keep website messages free of sensitive health information.",
+      },
+    ],
+  },
+  {
+    slug: "williamsburg",
+    name: "Williamsburg",
+    regionNote: "Historic Triangle, Virginia",
+    title: "Williamsburg Personal Care | Better Days Home Health",
+    description:
+      "Non-skilled personal care in Williamsburg, VA. PCA, CNA, and HHA help at home. Private pay, Medicaid, and Sentara accepted. Call (757) 715-7829.",
+    hero: "Certified personal care aides who come to Williamsburg homes — so daily routines can stay familiar in the Historic Triangle community you already know.",
+    intro: [
+      "Williamsburg families often want a loved one to remain at home, whether that home is near downtown, on a quieter residential street, or in a neighborhood where church, neighbors, and daily errands already feel familiar. Better Days Home Health provides non-skilled personal care in Williamsburg so bathing, dressing, meals, and companionship can happen in the rooms and routines that already feel safe.",
+      "Our aides are Personal Care Aides, Certified Nursing Assistants, and Home Health Aides. They help with daily living. They do not provide skilled nursing, wound care, IV therapy, or physical therapy. If your family needs that kind of clinical treatment, we will say so clearly and help you understand what personal care can still cover.",
+    ],
+    localHeading: "Personal care that fits Williamsburg homes",
+    localBody: [
+      "Williamsburg households include longtime residents, retirees, and adult children coordinating care from nearby Hampton Roads cities. We build a care plan around the hours that actually help: a morning visit for bathing and dressing, midday meal preparation, or a few hours of companionship so a family caregiver can rest.",
+      "Because we come to you, care is not tied to a storefront visit. Share the Williamsburg address where care should happen, and our intake team will talk through schedule, payment, and the aide match before the first visit.",
+    ],
+    neighborhoods: [
+      "Downtown and historic-area homes",
+      "Matoaka and nearby residential streets",
+      "Quarterpath-area households",
+      "Apartments, townhomes, and single-family homes",
+    ],
+    faqs: [
+      {
+        q: "Do you provide personal care in Williamsburg?",
+        a: "Yes. Williamsburg is one of our nine named service communities. Better Days Home Health serves clients in Williamsburg with non-skilled personal care at home. Call (757) 715-7829 so we can confirm scheduling for your address.",
+      },
+      {
+        q: "Can we start with private pay in Williamsburg?",
+        a: "Yes. Private pay is welcome, including when a family wants care to begin quickly or when a specific schedule is not covered by insurance. We also accept Medicaid (CCC Plus), Sentara, and most commercial insurance.",
       },
     ],
   },

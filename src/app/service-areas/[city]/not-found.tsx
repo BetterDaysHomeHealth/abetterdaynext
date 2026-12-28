@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SERVICE_AREA_LIST } from "@/lib/site";
 
 export default function ServiceAreaNotFound() {
   return (
@@ -8,8 +9,7 @@ export default function ServiceAreaNotFound() {
           Service area not found
         </h1>
         <p style={{ color: "var(--muted)", marginBottom: "24px" }}>
-          Better Days Home Health serves Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport
-          News, Suffolk, and Carrollton.
+          Better Days Home Health serves {SERVICE_AREA_LIST}.
         </p>
         <Link href="/service-areas" className="btn btn-primary">
           View service areas
