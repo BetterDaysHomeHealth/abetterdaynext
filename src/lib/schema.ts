@@ -1,4 +1,4 @@
-import { EMAIL, FAX_E164, PHONE_DISPLAY, PHONE_E164, SERVICE_AREA_NAMES } from "@/lib/site";
+import { EMAIL, FAX_E164, PHONE_DISPLAY, PHONE_E164, SERVICE_AREA_LIST, SERVICE_AREA_NAMES } from "@/lib/site";
 import { SITE_NAME, SITE_URL } from "@/lib/metadata";
 
 export function organizationJsonLd() {
@@ -10,7 +10,7 @@ export function organizationJsonLd() {
     logo: `${SITE_URL}/logo.jpg`,
     image: `${SITE_URL}/og-image.jpg`,
     description:
-      "VDH-licensed personal care agency delivering non-skilled home care — PCA, CNA, and HHA support, meal preparation, companionship, respite care, light housekeeping, and medication reminders — to families in Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, Suffolk, and Carrollton.",
+      `VDH-licensed personal care agency delivering non-skilled home care — PCA, CNA, and HHA support, meal preparation, companionship, respite care, light housekeeping, and medication reminders — to families in ${SERVICE_AREA_LIST}.`,
     telephone: PHONE_E164,
     faxNumber: FAX_E164,
     email: EMAIL,

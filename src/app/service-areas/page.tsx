@@ -10,7 +10,7 @@ import { PHONE_DISPLAY, PHONE_TEL, SERVICE_AREA_LIST } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Service Areas | Better Days Home Health | Hampton Roads, VA",
   description:
-    "Better Days Home Health provides non-skilled personal care in Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, Suffolk, and Carrollton.",
+    `Better Days Home Health provides non-skilled personal care in ${SERVICE_AREA_LIST}.`,
   path: "/service-areas",
 });
 
@@ -32,7 +32,7 @@ export default function ServiceAreasPage() {
       <section className="page-hero">
         <div className="container page-hero-content">
           <span className="page-hero-badge">
-            <Icon name="map-pin" /> &nbsp; Eight Named Communities
+            <Icon name="map-pin" /> &nbsp; Nine Named Communities
           </span>
           <h1>Where We Provide Personal Care</h1>
           <p>

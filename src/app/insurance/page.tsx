@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { InsuranceFAQ } from "@/components/InsuranceFAQ";
 import { Icon } from "@/components/Icon";
 import { pageMetadata } from "@/lib/metadata";
+import { SERVICE_AREA_LIST } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Insurance & Coverage | Better Days Home Health | Hampton Roads, VA",
@@ -22,7 +23,7 @@ export default function InsurancePage() {
         <div className="container page-hero-content">
           <span className="page-hero-badge"><Icon name="clipboard" /> &nbsp; Private Pay &bull; Medicaid &bull; Sentara &bull; Commercial</span>
           <h1>Insurance &amp; Coverage</h1>
-          <p>Private pay is welcome, and we also accept Medicaid, Sentara, and most commercial plans. Quality personal home care should be accessible to every family in Virginia Beach, Norfolk, Chesapeake, Portsmouth, Hampton, Newport News, Suffolk, and Carrollton.</p>
+          <p>Private pay is welcome, and we also accept Medicaid, Sentara, and most commercial plans. Quality personal home care should be accessible to every family in {SERVICE_AREA_LIST}.</p>
         </div>
       </section>
 
