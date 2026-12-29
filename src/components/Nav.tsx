@@ -13,10 +13,15 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.classList.toggle("nav-menu-open", menuOpen);
+    return () => document.body.classList.remove("nav-menu-open");
+  }, [menuOpen]);
+
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <nav id="nav" className={scrolled ? "scrolled" : ""}>
+    <nav id="nav" className={`${scrolled ? "scrolled" : ""}${menuOpen ? " menu-open" : ""}`.trim()}>
       <div className="container nav-inner">
         <Link href="/" className="nav-logo">
           <span className="nav-wordmark">Better Days</span>
@@ -39,6 +44,8 @@ export function Nav() {
           className="hamburger"
           id="hamburger"
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          aria-controls="navLinks"
           onClick={() => setMenuOpen((v) => !v)}
         >
           <span />
