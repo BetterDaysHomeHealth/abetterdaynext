@@ -6,8 +6,6 @@ import { Icon } from "@/components/Icon";
 import { pageMetadata } from "@/lib/metadata";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 
-const trainingAppUrl = process.env.NEXT_PUBLIC_TRAINING_APP_URL?.trim() ?? "";
-
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Staff Portal | Better Days Home Health",
@@ -38,18 +36,14 @@ export default function StaffPage() {
               </div>
               <h2>Caregiver Training</h2>
               <div className="staff-hub-actions">
-                {trainingAppUrl ? (
-                  <a
-                    href={trainingAppUrl}
-                    className="btn btn-gold"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Open Training
-                  </a>
-                ) : (
-                  <span className="staff-hub-soon">Coming Soon</span>
-                )}
+                <a
+                  href="/training"
+                  className="btn btn-gold"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open Training
+                </a>
               </div>
             </div>
 
