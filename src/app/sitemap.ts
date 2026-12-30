@@ -12,6 +12,7 @@ const routes = [
   "/careers",
   "/contact",
   "/privacy",
+  "/family-caregiver-agency-care-hampton-roads",
   "/service-areas",
   ...SERVICE_AREAS.map((area) => serviceAreaPath(area.slug)),
 ] as const;
