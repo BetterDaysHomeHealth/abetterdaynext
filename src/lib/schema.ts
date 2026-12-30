@@ -39,6 +39,27 @@ export function organizationJsonLd() {
   };
 }
 
+// ZIP codes of each city's main USPS post office (5-digit).
+const SERVICE_AREA_POSTAL_CODES: Record<(typeof SERVICE_AREA_NAMES)[number], string> = {
+  "Virginia Beach": "23452",
+  Norfolk: "23501",
+  Chesapeake: "23320",
+  Portsmouth: "23707",
+  Hampton: "23670",
+  "Newport News": "23607",
+  Suffolk: "23434",
+  Carrollton: "23314",
+  Williamsburg: "23185",
+};
+
+const JOB_POSTING_VALID_THROUGH_DAYS = 60;
+
+function jobPostingValidThrough(now = new Date()): string {
+  return new Date(
+    now.getTime() + JOB_POSTING_VALID_THROUGH_DAYS * 24 * 60 * 60 * 1000,
+  ).toISOString();
+}
+
 const CAREGIVER_JOB_DESCRIPTION = [
   "<p>Better Days Home Health is hiring caregivers for non-skilled personal care in clients' homes across Hampton Roads, VA. This evergreen opening covers Personal Care Aide (PCA), Certified Nursing Assistant (CNA), and Home Health Aide (HHA) personal care work.</p>",
   "<p>Caregivers help with bathing, grooming, dressing, toileting, meal preparation, companionship, respite care, medication reminders, and light housekeeping. This is non-skilled personal care only. The role does not include skilled nursing, wound care, IV therapy, or other medical or clinical care.</p>",
@@ -59,6 +80,7 @@ export function jobPostingJsonLd() {
       value: "BDHH-CAREGIVER-HR-VA",
     },
     datePosted: "2026-12-26",
+    validThrough: jobPostingValidThrough(),
     employmentType: ["FULL_TIME", "PART_TIME"],
     directApply: true,
     url: `${SITE_URL}/careers`,
@@ -74,6 +96,7 @@ export function jobPostingJsonLd() {
         "@type": "PostalAddress",
         addressLocality,
         addressRegion: "VA",
+        postalCode: SERVICE_AREA_POSTAL_CODES[addressLocality],
         addressCountry: "US",
       },
     })),

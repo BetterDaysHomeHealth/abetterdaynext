@@ -10,6 +10,8 @@ import { resolveApplicantSource } from "@/lib/careers";
 import { pageMetadata } from "@/lib/metadata";
 import { jobPostingJsonLd } from "@/lib/schema";
 
+export const revalidate = 86400;
+
 export const metadata = pageMetadata({
   title: "Caregiver Careers | Better Days Home Health | Hampton Roads, VA",
   description:
