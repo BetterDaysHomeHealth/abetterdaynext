@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import {
-  Activity, BadgeCheck, Brain, Check, ClipboardList, CreditCard, HandHeart, HeartPulse,
+  Activity, ArrowRight, BadgeCheck, Brain, Check, ClipboardList, CreditCard, HandHeart, HeartPulse,
   Hospital, House, Landmark, MapPin, Phone, ShieldCheck, ShieldPlus, Smile, Users, Utensils, Wallet,
 } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
@@ -112,6 +112,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <Link href="/family-caregiver-agency-care-hampton-roads" className="caregiver-announce">
+        Caring for a loved one at home?
+        <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+      </Link>
 
       {/* ── MARQUEE STRIP ── */}
       <div className="marquee-strip">
