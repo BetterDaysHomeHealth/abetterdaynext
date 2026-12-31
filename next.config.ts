@@ -15,6 +15,16 @@ const nextConfig: NextConfig = {
         destination: TRAINING_APP_URL,
         permanent: false,
       },
+      {
+        source: "/staff",
+        destination: `${TRAINING_APP_URL}/`,
+        permanent: false,
+      },
+      {
+        source: "/staff/:path*",
+        destination: `${TRAINING_APP_URL}/`,
+        permanent: false,
+      },
     ];
   },
   async headers() {
