@@ -52,7 +52,6 @@ export function Footer() {
               <li><Link href="/insurance">Insurance &amp; Coverage</Link></li>
               <li><Link href="/providers">For Providers</Link></li>
               <li><Link href="/careers">Careers &mdash; Apply Now</Link></li>
-              <li><Link href="/staff">Staff Portal</Link></li>
               <li><Link href="/contact">Contact Us</Link></li>
               <li><Link href="tel:7577157829">(757) 715-7829</Link></li>
               <li><Link href="mailto:admin@abetterdayforyou.com">admin@abetterdayforyou.com</Link></li>
