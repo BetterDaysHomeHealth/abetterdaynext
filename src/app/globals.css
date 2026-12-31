@@ -538,6 +538,28 @@ img { max-width: 100%; display: block; }
   to   { transform: translateX(-50%); }
 }
 
+/* ── CAREGIVER ANNOUNCEMENT ───────────────────────────────── */
+.caregiver-announce {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  background: var(--gold-light);
+  color: var(--navy);
+  font-size: .92rem;
+  font-weight: 700;
+  text-align: center;
+  border-top: 1px solid rgba(201,154,46,.28);
+  border-bottom: 1px solid rgba(201,154,46,.28);
+}
+.caregiver-announce:hover { background: #F6E8C4; }
+.caregiver-announce:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
 /* ── ABOUT ─────────────────────────────────────────────────── */
 .about-grid {
   display: grid;
