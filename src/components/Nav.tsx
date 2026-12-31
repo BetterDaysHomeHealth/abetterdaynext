@@ -36,7 +36,6 @@ export function Nav() {
           <li><Link href="/insurance" onClick={closeMenu}>Insurance</Link></li>
           <li><Link href="/providers" onClick={closeMenu}>For Providers</Link></li>
           <li><Link href="/careers" onClick={closeMenu}>Careers</Link></li>
-          <li><Link href="/staff" className="nav-staff-btn" onClick={closeMenu}>Staff Portal</Link></li>
           <li><Link href="/contact" className="nav-cta-btn" onClick={closeMenu}>Contact Us</Link></li>
         </ul>
 
