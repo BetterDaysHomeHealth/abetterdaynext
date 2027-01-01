@@ -6,7 +6,7 @@ import { CareerFormSuccess, CareerFormWrap } from "@/components/CareerFormWrap";
 import { FormSentGate } from "@/components/FormSentGate";
 import { Icon, type IconName } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { resolveApplicantSource } from "@/lib/careers";
+import { readApplicantSourceParam } from "@/lib/careers";
 import { pageMetadata } from "@/lib/metadata";
 import { jobPostingJsonLd } from "@/lib/schema";
 
@@ -25,7 +25,7 @@ export default async function CareersPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const params = await searchParams;
-  const source = resolveApplicantSource(params.source, params.utm_source);
+  const urlSource = readApplicantSourceParam(params.source, params.utm_source);
 
   return (
     <>
@@ -56,9 +56,9 @@ export default async function CareersPage({
             </p>
           </div>
 
-          <Suspense fallback={<CareerFormWrap source={source} />}>
+          <Suspense fallback={<CareerFormWrap urlSource={urlSource} />}>
             <FormSentGate param="applied" success={<CareerFormSuccess />}>
-              <CareerFormWrap source={source} />
+              <CareerFormWrap urlSource={urlSource} />
             </FormSentGate>
           </Suspense>
         </div>

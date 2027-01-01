@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { HiddenSourceField } from "@/components/HiddenSourceField";
 import {
   CAREER_CERTIFICATIONS,
   CAREER_CITIES,
@@ -12,6 +13,7 @@ import {
   RESUME_MAX_BYTES,
   normalizeApplicantZipCode,
 } from "@/lib/careers";
+import { HEARD_ABOUT_US_OPTIONS } from "@/lib/heardAboutUs";
 
 const TRACK_TIMEOUT_MS = 3000;
 
@@ -41,6 +43,7 @@ function collectPayload(form: HTMLFormElement) {
     consent: data.get("consent") === "yes",
     source: String(data.get("source") ?? "direct"),
     referredBy: String(data.get("referredBy") ?? ""),
+    heard_about_us: String(data.get("heard_about_us") ?? ""),
     submittedAt: new Date().toISOString(),
   };
 }
@@ -64,7 +67,7 @@ function trackApplication(form: HTMLFormElement) {
     });
 }
 
-export function CareerFormWrap({ source = "direct" }: { source?: string }) {
+export function CareerFormWrap({ urlSource = null }: { urlSource?: string | null }) {
   const formRef = useRef<HTMLFormElement>(null);
   const submittingRef = useRef(false);
   const trackedRef = useRef(false);
@@ -169,7 +172,7 @@ export function CareerFormWrap({ source = "direct" }: { source?: string }) {
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_next" value={CAREERS_APPLY_NEXT_URL} />
-        <input type="hidden" name="source" value={source} />
+        <HiddenSourceField urlSource={urlSource} />
         <input type="text" name="_honey" className="hp-field" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
         <div className="form-group">
@@ -218,6 +221,18 @@ export function CareerFormWrap({ source = "direct" }: { source?: string }) {
             placeholder="Staff member's name"
             autoComplete="off"
           />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="appHeardAboutUs">How did you hear about us?</label>
+          <select id="appHeardAboutUs" name="heard_about_us" defaultValue="">
+            <option value="">Select one (optional)</option>
+            {HEARD_ABOUT_US_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className="form-row">

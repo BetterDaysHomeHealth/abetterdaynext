@@ -4,6 +4,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { ContactFormSuccess, ContactFormWrap } from "@/components/ContactFormWrap";
 import { FormSentGate } from "@/components/FormSentGate";
+import { readApplicantSourceParam } from "@/lib/careers";
 import { SERVICE_AREA_LIST } from "@/lib/site";
 import { Icon } from "@/components/Icon";
 import { pageMetadata } from "@/lib/metadata";
@@ -15,7 +16,14 @@ export const metadata = pageMetadata({
   path: "/contact",
 });
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const params = await searchParams;
+  const urlSource = readApplicantSourceParam(params.source, params.utm_source);
+
   return (
     <>
       <Nav />
@@ -109,9 +117,9 @@ export default function ContactPage() {
             </div>
 
             {/* RIGHT: Contact Form */}
-            <Suspense fallback={<ContactFormWrap />}>
+            <Suspense fallback={<ContactFormWrap urlSource={urlSource} />}>
               <FormSentGate param="sent" success={<ContactFormSuccess />}>
-                <ContactFormWrap />
+                <ContactFormWrap urlSource={urlSource} />
               </FormSentGate>
             </Suspense>
           </div>

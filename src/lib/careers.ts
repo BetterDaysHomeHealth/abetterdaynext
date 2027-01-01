@@ -1,3 +1,4 @@
+import { normalizeHeardAboutUs } from "@/lib/heardAboutUs";
 import { SERVICE_AREA_NAMES } from "@/lib/site";
 
 export const FORMSUBMIT_CAREERS_ACTION =
@@ -65,6 +66,7 @@ export type CareerApplicationPayload = {
   source: string;
   submittedAt: string;
   referredBy?: string;
+  heard_about_us: string;
 };
 
 function firstParam(value: string | string[] | undefined): string {
@@ -72,13 +74,26 @@ function firstParam(value: string | string[] | undefined): string {
   return value ?? "";
 }
 
+export const SOURCE_STORAGE_KEY = "bd_source";
+
+export function sanitizeApplicantSource(value: string): string {
+  return value.replace(/[^\w.\-+ /]/g, "").slice(0, 80).trim();
+}
+
+export function readApplicantSourceParam(
+  source: string | string[] | undefined,
+  utmSource: string | string[] | undefined,
+): string | null {
+  const raw = firstParam(source).trim() || firstParam(utmSource).trim();
+  if (!raw) return null;
+  return sanitizeApplicantSource(raw) || null;
+}
+
 export function resolveApplicantSource(
   source: string | string[] | undefined,
   utmSource: string | string[] | undefined,
 ): string {
-  const raw = firstParam(source).trim() || firstParam(utmSource).trim() || "direct";
-  const cleaned = raw.replace(/[^\w.\-+ /]/g, "").slice(0, 80).trim();
-  return cleaned || "direct";
+  return readApplicantSourceParam(source, utmSource) || "direct";
 }
 
 export function normalizeReferredBy(value: string): string {
@@ -134,5 +149,6 @@ export function parseCareerApplicationPayload(
     ),
     submittedAt: asString(data.submittedAt) || new Date().toISOString(),
     referredBy: normalizeReferredBy(asString(data.referredBy)) || undefined,
+    heard_about_us: normalizeHeardAboutUs(asString(data.heard_about_us)),
   };
 }

@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { SourceCapture } from "@/components/SourceCapture";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/metadata";
 import { organizationJsonLd } from "@/lib/schema";
 import "./globals.css";
@@ -61,6 +63,9 @@ export default function RootLayout({
       </head>
       <body>
         <ScrollReveal />
+        <Suspense fallback={null}>
+          <SourceCapture />
+        </Suspense>
         {children}
       </body>
     </html>
