@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { HiddenSourceField } from "@/components/HiddenSourceField";
 import {
   CAREER_CERTIFICATIONS,
   CAREER_CITIES,
@@ -66,7 +67,7 @@ function trackApplication(form: HTMLFormElement) {
     });
 }
 
-export function CareerFormWrap({ source = "direct" }: { source?: string }) {
+export function CareerFormWrap({ urlSource = null }: { urlSource?: string | null }) {
   const formRef = useRef<HTMLFormElement>(null);
   const submittingRef = useRef(false);
   const trackedRef = useRef(false);
@@ -171,7 +172,7 @@ export function CareerFormWrap({ source = "direct" }: { source?: string }) {
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_next" value={CAREERS_APPLY_NEXT_URL} />
-        <input type="hidden" name="source" value={source} />
+        <HiddenSourceField urlSource={urlSource} />
         <input type="text" name="_honey" className="hp-field" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
         <div className="form-group">

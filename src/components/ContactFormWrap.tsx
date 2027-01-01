@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { HiddenSourceField } from "@/components/HiddenSourceField";
 import { HEARD_ABOUT_US_OPTIONS } from "@/lib/heardAboutUs";
 import { SERVICE_AREA_NAMES } from "@/lib/site";
 
-export function ContactFormWrap({ source = "direct" }: { source?: string }) {
+export function ContactFormWrap({ urlSource = null }: { urlSource?: string | null }) {
   return (
     <div className="contact-form-wrap reveal reveal-delay-2">
       <h3>Request Care or Send a Message</h3>
@@ -18,7 +19,7 @@ export function ContactFormWrap({ source = "direct" }: { source?: string }) {
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_next" value="https://abetterdayforyou.com/contact?sent=true" />
-        <input type="hidden" name="source" value={source} />
+        <HiddenSourceField urlSource={urlSource} />
 
         <div className="form-row">
           <div className="form-group">
