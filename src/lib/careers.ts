@@ -1,3 +1,4 @@
+import { normalizeHeardAboutUs } from "@/lib/heardAboutUs";
 import { SERVICE_AREA_NAMES } from "@/lib/site";
 
 export const FORMSUBMIT_CAREERS_ACTION =
@@ -65,6 +66,7 @@ export type CareerApplicationPayload = {
   source: string;
   submittedAt: string;
   referredBy?: string;
+  heard_about_us: string;
 };
 
 function firstParam(value: string | string[] | undefined): string {
@@ -134,5 +136,6 @@ export function parseCareerApplicationPayload(
     ),
     submittedAt: asString(data.submittedAt) || new Date().toISOString(),
     referredBy: normalizeReferredBy(asString(data.referredBy)) || undefined,
+    heard_about_us: normalizeHeardAboutUs(asString(data.heard_about_us)),
   };
 }

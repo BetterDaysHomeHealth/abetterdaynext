@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { HEARD_ABOUT_US_OPTIONS } from "@/lib/heardAboutUs";
 import { SERVICE_AREA_NAMES } from "@/lib/site";
 
-export function ContactFormWrap() {
+export function ContactFormWrap({ source = "direct" }: { source?: string }) {
   return (
     <div className="contact-form-wrap reveal reveal-delay-2">
       <h3>Request Care or Send a Message</h3>
@@ -17,6 +18,7 @@ export function ContactFormWrap() {
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_next" value="https://abetterdayforyou.com/contact?sent=true" />
+        <input type="hidden" name="source" value={source} />
 
         <div className="form-row">
           <div className="form-group">
@@ -49,6 +51,18 @@ export function ContactFormWrap() {
             placeholder="Better Days staff member's name"
             autoComplete="off"
           />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="heardAboutUs">How did you hear about us?</label>
+          <select id="heardAboutUs" name="heard_about_us" defaultValue="">
+            <option value="">Select one (optional)</option>
+            {HEARD_ABOUT_US_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className="form-group">

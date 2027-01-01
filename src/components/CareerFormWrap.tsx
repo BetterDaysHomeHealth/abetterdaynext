@@ -12,6 +12,7 @@ import {
   RESUME_MAX_BYTES,
   normalizeApplicantZipCode,
 } from "@/lib/careers";
+import { HEARD_ABOUT_US_OPTIONS } from "@/lib/heardAboutUs";
 
 const TRACK_TIMEOUT_MS = 3000;
 
@@ -41,6 +42,7 @@ function collectPayload(form: HTMLFormElement) {
     consent: data.get("consent") === "yes",
     source: String(data.get("source") ?? "direct"),
     referredBy: String(data.get("referredBy") ?? ""),
+    heard_about_us: String(data.get("heard_about_us") ?? ""),
     submittedAt: new Date().toISOString(),
   };
 }
@@ -218,6 +220,18 @@ export function CareerFormWrap({ source = "direct" }: { source?: string }) {
             placeholder="Staff member's name"
             autoComplete="off"
           />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="appHeardAboutUs">How did you hear about us?</label>
+          <select id="appHeardAboutUs" name="heard_about_us" defaultValue="">
+            <option value="">Select one (optional)</option>
+            {HEARD_ABOUT_US_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className="form-row">
